@@ -1,7 +1,6 @@
 package interface_adapter;
 
 import data_access.ImageDataAccessObject;
-import data_access.InMemoryProjectDataAccessObject;
 import data_access.SavedProjectsDataAccess;
 import entity.Project;
 import interface_adapter.canvas.CanvasState;
@@ -31,7 +30,6 @@ import java.nio.file.Paths;
 
 /**
  * Temporary class to see how the canvas view looks.
- * Wires up Free Draw and Import Image so both can be tried out.
  */
 public class CanvasViewPreview {
 
@@ -50,8 +48,7 @@ public class CanvasViewPreview {
             canvasState.setCanvasHeight(600);
             canvasState.setCanvasColour(Color.WHITE);
 
-            // Free Draw
-            InMemoryProjectDataAccessObject projectDataAccessObject = new InMemoryProjectDataAccessObject();
+            SavedProjectsDataAccess projectDataAccessObject = new SavedProjectsDataAccess();
             projectDataAccessObject.setCurrentProject(project);
 
             FreeDrawViewModel freeDrawViewModel = new FreeDrawViewModel();
