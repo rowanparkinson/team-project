@@ -1,8 +1,11 @@
 package interface_adapter;
 
+import data_access.CommunitySaveDataAccess;
 import data_access.ImageDataAccessObject;
+import data_access.InMemoryUserSession;
 import data_access.SavedProjectsDataAccess;
 import entity.Project;
+import entity.User;
 import interface_adapter.canvas.CanvasState;
 import interface_adapter.canvas.CanvasViewModel;
 import interface_adapter.free_draw.FreeDrawController;
@@ -12,6 +15,9 @@ import interface_adapter.import_image.ImportImageController;
 import interface_adapter.import_image.ImportImagePresenter;
 import interface_adapter.manage_layers.ManageLayersController;
 import interface_adapter.manage_layers.ManageLayersPresenter;
+import interface_adapter.publish_project.PublishProjectController;
+import interface_adapter.publish_project.PublishProjectPresenter;
+import use_case.authentication.UserSession;
 import use_case.free_draw.FreeDrawInputBoundary;
 import use_case.free_draw.FreeDrawInteractor;
 import use_case.free_draw.FreeDrawOutputBoundary;
@@ -21,6 +27,9 @@ import use_case.import_image.ImportImageOutputBoundary;
 import use_case.manage_layers.ManageLayersInputBoundary;            // <- ADD
 import use_case.manage_layers.ManageLayersInteractor;               // <- ADD
 import use_case.manage_layers.ManageLayersOutputBoundary;           // <- ADD
+import use_case.publish_project.PublishProjectInputBoundary;
+import use_case.publish_project.PublishProjectInteractor;
+import use_case.publish_project.PublishProjectOutputBoundary;
 import use_case.undo_redo.EditHistory;
 import view.CanvasView;
 
@@ -48,6 +57,11 @@ public class CanvasViewPreview {
             canvasState.setCanvasHeight(600);
             canvasState.setCanvasColour(Color.WHITE);
 
+            // User session
+            final UserSession userSession = new InMemoryUserSession();
+            final User demoUser = new User("1351", "Alex", "email", "1234");
+            userSession.setCurrentUser(demoUser);
+
             SavedProjectsDataAccess projectDataAccessObject = new SavedProjectsDataAccess();
             projectDataAccessObject.setCurrentProject(project);
 
@@ -66,6 +80,14 @@ public class CanvasViewPreview {
                     importImagePresenter);
             ImportImageController importImageController = new ImportImageController(importImageInteractor);
 
+            // Publish Project
+            CommunitySaveDataAccess communitySaveDataAccess = new CommunitySaveDataAccess();
+            PublishProjectOutputBoundary publishProjectPresenter = new PublishProjectPresenter(viewModel);
+            PublishProjectInputBoundary publishProjectInteractor = new PublishProjectInteractor(
+                    loadedProjects, communitySaveDataAccess, publishProjectPresenter, userSession
+            );
+            PublishProjectController publishProjectController = new PublishProjectController((publishProjectInteractor));
+
             // Manage Layers
             EditHistory editHistory = new EditHistory();
             ManageLayersOutputBoundary manageLayersPresenter = new ManageLayersPresenter(viewModel);
@@ -79,6 +101,7 @@ public class CanvasViewPreview {
             canvasView.setFreeDrawController(freeDrawController);
             canvasView.setImportImageController(importImageController);
             canvasView.setManageLayersController(manageLayersController);
+            canvasView.setPublishProjectController(publishProjectController);
 
             JFrame frame = new JFrame("Canvas Preview");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

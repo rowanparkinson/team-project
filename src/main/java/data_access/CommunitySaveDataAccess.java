@@ -336,7 +336,7 @@ public class CommunitySaveDataAccess
                         + escapeCsv(name) + ","
                         + escapeCsv(description) + ","
                         + escapeCsv(projectFilePath) + ","
-                        + "0" + "," + ","
+                        + "," + "," //likes and comment are empty
                         + userId + ","
                         + escapeCsv(displayName));
 
