@@ -6,6 +6,7 @@ public class Shape extends Layer {
     private final double width;
     private final double size;
 
+    
     public Shape(String name, ShapeType type, String colour, double width, double size) {
         super(name);
         if (type == null) {
