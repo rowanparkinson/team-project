@@ -1,5 +1,6 @@
 package data_access;
 
+import entity.User;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -11,12 +12,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-
-import entity.User;
 import use_case.authentication.UserSession;
 import use_case.login.LoginUserDataAccessInterface;
 import use_case.signup.SignupUserDataAccessInterface;
 
+/**
+ * File-based DAO for user accounts.
+ */
 public class FileUserDataAccessObject implements
         LoginUserDataAccessInterface, SignupUserDataAccessInterface, UserSession {
 

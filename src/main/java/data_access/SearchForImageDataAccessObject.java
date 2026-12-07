@@ -1,5 +1,12 @@
 package data_access;
 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import javax.imageio.ImageIO;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -7,26 +14,20 @@ import okhttp3.Response;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
-
 import use_case.search_for_image.SearchForImageDataAccessInterface;
 import use_case.search_for_image.SearchImageResult;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-
+/**
+ * Data access object for searching Unsplash for images and retrieving
+ * image details and downloads.
+ */
 public class SearchForImageDataAccessObject implements SearchForImageDataAccessInterface {
 
     private static final String API_URL = "https://api.unsplash.com/";
     final OkHttpClient client = new OkHttpClient.Builder().build();
 
 
-    public static String getAPIKey() {
+    public static String getApiKey() {
         return System.getenv("access_key");
     }
 
@@ -43,7 +44,7 @@ public class SearchForImageDataAccessObject implements SearchForImageDataAccessI
 
         final Request request = new Request.Builder()
                 .url(url)
-                .addHeader("Authorization", "Client-ID " + getAPIKey())
+                .addHeader("Authorization", "Client-ID " + getApiKey())
                 .build();
 
         try {
@@ -64,27 +65,27 @@ public class SearchForImageDataAccessObject implements SearchForImageDataAccessI
                 String photoId = photo.getString("id");
 
                 JSONObject urls = photo.getJSONObject("urls");
-                String previewURL = urls.getString("thumb");
+                String previewUrl = urls.getString("thumb");
 
                 JSONObject user = photo.getJSONObject("user");
                 String photographerName = user.getString("name");
                 String photographerProfileUrl = user.getJSONObject("links").getString("html");
 
-                BufferedImage previewImage = ImageIO.read(new URL(previewURL));
+                BufferedImage previewImage = ImageIO.read(new URL(previewUrl));
                 SearchImageResult image = new SearchImageResult(photoId,
-                                                                photographerName, photographerProfileUrl,
+                                                                photographerName,
+                                                                photographerProfileUrl,
                                                                 previewImage);
 
                 images.add(image);
             }
 
             return images;
-        }
-        catch (IOException exception) {
+        } catch (IOException exception) {
             throw new RuntimeException("Unable to connect to Unsplash.", exception);
-        }
-        catch (JSONException exception) {
-            throw new RuntimeException("Unable to process the image search results returned by Unsplash.", exception);
+        } catch (JSONException exception) {
+            throw new RuntimeException("Unable to process the image search "
+                    + "results returned by Unsplash.", exception);
         }
     }
 
@@ -94,7 +95,7 @@ public class SearchForImageDataAccessObject implements SearchForImageDataAccessI
 
         Request request = new Request.Builder()
                 .url(url)
-                .addHeader("Authorization", "Client-ID " + getAPIKey())
+                .addHeader("Authorization", "Client-ID " + getApiKey())
                 .build();
 
         try (Response response = client.newCall(request).execute()) {
@@ -122,7 +123,7 @@ public class SearchForImageDataAccessObject implements SearchForImageDataAccessI
     public void trackDownload(String downloadLocation) {
         Request request = new Request.Builder()
                 .url(downloadLocation)
-                .addHeader("Authorization", "Client-ID " + getAPIKey())
+                .addHeader("Authorization", "Client-ID " + getApiKey())
                 .build();
 
         try (Response response = client.newCall(request).execute()) {

@@ -2,6 +2,14 @@ package data_access;
 
 import entity.CommunityPost;
 import entity.Project;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import javax.imageio.ImageIO;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -12,14 +20,6 @@ import org.json.JSONObject;
 import use_case.browse_community.BrowseCommunityDataAccessInterface;
 import use_case.publish_project.PublishProjectDataAccessInterface;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * DAO for community project data backed by Supabase (Postgres REST API + Storage).
@@ -79,7 +79,8 @@ public class CommunitySaveDataAccess
         } catch (IOException e) {
             e.printStackTrace();
         }
-        System.out.println(">>> addToCommunity called! URL=" + SUPABASE_URL + ", KEY=" + (SUPABASE_KEY != null));
+        System.out.println(">>> addToCommunity called! URL=" + SUPABASE_URL
+                + ", KEY=" + (SUPABASE_KEY != null));
     }
 
     @Override

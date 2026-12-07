@@ -1,8 +1,5 @@
 package data_access;
 
-import use_case.import_image.ImportImageDataAccessInterface;
-
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -10,7 +7,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
+import javax.imageio.ImageIO;
+import use_case.import_image.ImportImageDataAccessInterface;
 
+/**
+ * DAO for the import image use case. Handles reading and saving files.
+ */
 public class ImageDataAccessObject implements ImportImageDataAccessInterface {
     private final Path projectsDirectory;
 
@@ -18,6 +20,7 @@ public class ImageDataAccessObject implements ImportImageDataAccessInterface {
         this.projectsDirectory = projectsDirectory;
 
     }
+
     @Override
     public boolean isValidImage(File file) {
         if (file == null || !file.isFile()) {
