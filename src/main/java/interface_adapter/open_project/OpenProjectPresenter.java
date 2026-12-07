@@ -83,13 +83,17 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
                     strokes.add(new CanvasState.DrawnStroke(layer.id, stroke.id,
                             stroke.colour, stroke.width, points));
                 }
-                rendered.add(new CanvasState.DrawnDrawing(layer.id, layer.visible, strokes, layer.transparency));
+                rendered.add(new CanvasState.DrawnDrawing(layer.id, layer.visible,
+                        strokes, layer.transparency));
             } else if (layer.shapeType != null) {
-                rendered.add(new CanvasState.DrawnShape(layer.id, layer.shapeType, layer.shapeColour,
-                        layer.shapeWidth, layer.shapeSize, layer.x, layer.y, layer.visible, layer.transparency));
+                rendered.add(new CanvasState.DrawnShape(layer.id,
+                        layer.shapeType, layer.shapeColour,
+                        layer.shapeWidth, layer.shapeSize, layer.x,
+                        layer.y, layer.visible, layer.transparency));
             } else if (layer.image != null) {
                 BufferedImage pixels = render(layer, data.width, data.height);
-                rendered.add(new CanvasState.DrawnImage(layer.id, pixels, layer.x, layer.y, layer.visible));
+                rendered.add(new CanvasState.DrawnImage(layer.id, pixels,
+                        layer.x, layer.y, layer.visible));
             }
         }
         state.setLayerNames(names);
@@ -111,8 +115,11 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
         try {
             graphics.setComposite(AlphaComposite.getInstance(
                     AlphaComposite.SRC_OVER, (float) layer.transparency));
-            graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            if (layer.image != null) { graphics.drawImage(layer.image, 0, 0, null); }
+            graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            if (layer.image != null) {
+                graphics.drawImage(layer.image, 0, 0, null);
+            }
             for (StrokeData stroke : layer.strokes) {
                 graphics.setColor(Color.decode(stroke.colour));
                 graphics.setStroke(new BasicStroke((float) stroke.width,
@@ -130,7 +137,9 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
                     graphics.draw(path);
                 }
             }
-        } finally { graphics.dispose(); }
+        } finally {
+            graphics.dispose();
+        }
         return pixels;
     }
 }

@@ -18,10 +18,22 @@ public class HomeView extends JPanel implements ActionListener, HomeViewModelLis
     private Runnable logoutAction = () -> {};
     private Runnable communityAction = () -> {};
     private java.util.function.Consumer<String> openProjectAction = id -> {};
-    public void setCreateProjectAction(Runnable action) { createProjectAction = action; }
-    public void setLogoutAction(Runnable action) { logoutAction = action; }
-    public void setOpenProjectAction(java.util.function.Consumer<String> action) { openProjectAction = action; }
-    public void setCommunityAction(Runnable action) { communityAction = action;}
+
+    public void setCreateProjectAction(Runnable action) {
+        createProjectAction = action;
+    }
+
+    public void setLogoutAction(Runnable action) {
+        logoutAction = action;
+    }
+
+    public void setOpenProjectAction(java.util.function.Consumer<String> action) {
+        openProjectAction = action;
+    }
+
+    public void setCommunityAction(Runnable action) {
+        communityAction = action;
+    }
 
     // Main panels
     private final JPanel headerPanel = new JPanel();

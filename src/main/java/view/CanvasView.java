@@ -43,7 +43,9 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
     private interface_adapter.save_project.SaveProjectController saveProjectController;
     private Runnable homeAction = () -> {};
 
-    public void setHomeAction(Runnable action) { homeAction = action; }
+    public void setHomeAction(Runnable action) {
+        homeAction = action;
+    }
 
     private static final int SIDEBAR_WIDTH = 240;
     private static final int PALETTE_SIZE = 6;
@@ -253,23 +255,22 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         sidebarPanel.setPreferredSize(new Dimension(SIDEBAR_WIDTH, 0));
         sidebarPanel.setMinimumSize(new Dimension(SIDEBAR_WIDTH, 0));
 
-        JPanel layersPanel = new JPanel(new BorderLayout());
-        JLabel layersLabel = new JLabel("Layers");
         layerList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        if (!GraphicsEnvironment.isHeadless()) { layerList.setDragEnabled(true); }
+        if (!GraphicsEnvironment.isHeadless()) {
+            layerList.setDragEnabled(true);
+        }
         layerList.setDropMode(DropMode.INSERT);
 
         JPanel layerButtonsPanel = new JPanel(new GridLayout(1, 2, 5, 0));
         layerButtonsPanel.add(toggleVisibilityButton);
         layerButtonsPanel.add(deleteLayerButton);
 
+        JPanel layersPanel = new JPanel(new BorderLayout());
+        JLabel layersLabel = new JLabel("Layers");
         layersPanel.add(layersLabel, BorderLayout.NORTH);
         layersPanel.add(new JScrollPane(layerList), BorderLayout.CENTER);
         layersPanel.add(layerButtonsPanel, BorderLayout.SOUTH);
 
-
-        JPanel coloursPanel = new JPanel(new BorderLayout(0, 10));
-        JLabel paletteLabel = new JLabel("Colour Palette");
         // 6 colour swatches (in 2 rows of 3)
         paletteColoursPanel.setLayout(new GridLayout(2, 3, 8, 8));
         for (int i = 0; i < PALETTE_SIZE; i++) {
@@ -281,6 +282,8 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         JPanel swatchHolder = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
         swatchHolder.add(paletteColoursPanel);
 
+        JPanel coloursPanel = new JPanel(new BorderLayout(0, 10));
+        JLabel paletteLabel = new JLabel("Colour Palette");
         coloursPanel.add(paletteLabel, BorderLayout.NORTH);
         coloursPanel.add(swatchHolder, BorderLayout.CENTER);
         coloursPanel.add(createPaletteButton, BorderLayout.SOUTH);
@@ -510,8 +513,7 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
                 button.setToolTipText(colours.get(i));
                 button.setEnabled(true);
                 button.setChosen(colours.get(i).equalsIgnoreCase(drawingColour));
-            }
-            else {
+            } else {
                 button.setColour(null);
                 button.putClientProperty("hex", null);
                 button.setToolTipText(null);
@@ -555,30 +557,37 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         widthButton.setText(width + " px ▾"); //
     }
 
+    /** Set the controller to execute the free draw use case. */
     public void setFreeDrawController(FreeDrawController freeDrawController) {
         canvasPanel.setFreeDrawController(freeDrawController);
     }
 
+    /** Set the controller to execute the draw shape use case. */
     public void setDrawShapeController(DrawShapeController drawShapeController) {
         canvasPanel.setDrawShapeController(drawShapeController);
     }
 
+    /** Set the controller to execute the move shape use case. */
     public void setMoveShapeController(MoveShapeController moveShapeController) {
         canvasPanel.setMoveShapeController(moveShapeController);
     }
 
+    /** Set the controller to execute the move stroke use case. */
     public void setMoveStrokeController(MoveStrokeController moveStrokeController) {
         canvasPanel.setMoveStrokeController(moveStrokeController);
     }
 
+    /** Set the controller to execute the save project use case. */
     public void setSaveProjectController(SaveProjectController controller) {
         saveProjectController = controller;
     }
 
+    /** Set the controller to execute the undo/redo use case. */
     public void setUndoRedoController(UndoRedoController undoRedoController) {
         this.undoRedoController = undoRedoController;
     }
 
+    /** Set the controller to execute manage layers use case. */
     public void setManageLayersController(ManageLayersController manageLayersController) {
         this.manageLayersController = manageLayersController;
         layerList.setTransferHandler(new LayerTransferHandler(
@@ -587,10 +596,12 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
                 manageLayersController));
     }
 
+    /** Set the controller to execute edit image use case. */
     public void setEditImageController(EditImageController editImageController) {
         canvasPanel.setEditImageController(editImageController);
     }
 
+    /** Set the controller to execute export project use case. */
     public void setExportProjectController(ExportProjectController exportProjectController) {
         this.exportProjectController = exportProjectController;
     }
@@ -647,11 +658,6 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         updateErrorMessage(canvasState);
         updateExportMessage(canvasState);
         updatePublishMessage(canvasState);
-//        if (canvasState.getSaveMessage() != null) {
-//            JOptionPane.showMessageDialog(this, canvasState.getSaveMessage(), "Save",
-//                    JOptionPane.INFORMATION_MESSAGE);
-//            canvasState.setSaveMessage(null);
-//        }
         String message = canvasState.getSaveMessage();
         if (message != null && !message.isBlank()) {
             canvasState.setSaveMessage("");

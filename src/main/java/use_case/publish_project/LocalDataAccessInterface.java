@@ -1,7 +1,6 @@
 package use_case.publish_project;
 
 import entity.Project;
-
 import java.io.IOException;
 
 /**
@@ -18,14 +17,16 @@ public interface LocalDataAccessInterface {
     Project findProject(String projectId);
 
     /**
-     * Writes project onto file
+     * Writes project onto file.
+     *
      * @param project the project to save
      * @throws IOException exception
      */
     void writeProject(Project project) throws IOException;
 
     /**
-     * Marks the project that has been saved so that it does not save multiple times
+     * Marks the project that has been saved so that it does not save multiple times.
+     *
      * @param projectId the project id saved
      */
     void markSaved(String projectId);

@@ -50,6 +50,9 @@ import interface_adapter.signup.SignupPresenter;
 import interface_adapter.signup.SignupViewModel;
 import interface_adapter.undo_redo.UndoRedoController;
 import interface_adapter.undo_redo.UndoRedoPresenter;
+import java.awt.*;
+import java.nio.file.Paths;
+import javax.swing.*;
 import use_case.browse_community.BrowseCommunityInputBoundary;
 import use_case.browse_community.BrowseCommunityInteractor;
 import use_case.browse_community.BrowseCommunityOutputBoundary;
@@ -114,10 +117,10 @@ import use_case.undo_redo.UndoRedoInteractor;
 import use_case.undo_redo.UndoRedoOutputBoundary;
 import view.*;
 
-import javax.swing.*;
-import java.awt.*;
-import java.nio.file.Paths;
-
+/**
+ * Builds and wires the application's views, controllers, presenters,
+ * interactors, and data access objects.
+ */
 public class AppBuilder {
 
     // DAOs
@@ -129,7 +132,8 @@ public class AppBuilder {
     private final ImageDataAccessObject imageDAO = new ImageDataAccessObject(
             Paths.get("local_data", "projects"));
     private final SavedProjectsDataAccess savedProjectsDAO = new SavedProjectsDataAccess();
-    private final SearchForImageDataAccessObject searchImageDAO = new SearchForImageDataAccessObject();
+    private final SearchForImageDataAccessObject searchImageDAO =
+            new SearchForImageDataAccessObject();
 
     // User helpers
     private final Pbkdf2PasswordHasher hasher = new Pbkdf2PasswordHasher();
@@ -159,10 +163,10 @@ public class AppBuilder {
     // shared Controllers / Presenter
     private LogoutController logoutController;
     private OpenProjectController openProjectController;
-    private OpenProjectPresenter openProjectPresenter;
+    private OpenProjectOutputBoundary openProjectPresenter;
     private ManageLayersOutputBoundary manageLayersPresenter;
 
-    // Log in, Sign up
+    /** Adds the login use case to the application. */
     public AppBuilder addLoginViewAndUseCase() {
         LoginOutputBoundary presenter = new LoginPresenter(
                 loginViewModel, homeViewModel, viewManagerModel, userDAO
@@ -184,6 +188,7 @@ public class AppBuilder {
         return this;
     }
 
+    /** Adds the signup use case to the application. */
     public AppBuilder addSignupViewAndUseCase() {
         SignupOutputBoundary presenter = new SignupPresenter(
                 signupViewModel, loginViewModel, viewManagerModel
@@ -197,13 +202,14 @@ public class AppBuilder {
         return this;
     }
 
-    // Home View
+    /** Adds the home view to the application. */
     public AppBuilder addHomeView() {
         homeView = new HomeView(homeViewModel);
         viewManager.addView(HomeViewModel.VIEW_NAME, homeView);
         return this;
     }
 
+    /** Adds the open project view to the application. */
     public AppBuilder addOpenProjectView() {
         openProjectPresenter = new OpenProjectPresenter(
                 homeViewModel, canvasViewModel, freeDrawViewModel, viewManagerModel);
@@ -225,6 +231,7 @@ public class AppBuilder {
         return this;
     }
 
+    /** Adds the create project case to the application. */
     public AppBuilder addCreateProjectViewAndUseCase() {
         homeView.setCreateProjectAction(() -> {
             if (userDAO.getCurrentUser() == null) {
@@ -233,20 +240,23 @@ public class AppBuilder {
             editHistory.clear();
 
             Window owner = SwingUtilities.getWindowAncestor(homeView);
-            JDialog dialog = new JDialog(owner, "Create Project", Dialog.ModalityType.APPLICATION_MODAL);
+            JDialog dialog = new JDialog(owner, "Create Project",
+                    Dialog.ModalityType.APPLICATION_MODAL);
             CreateProjectViewModel createModel = new CreateProjectViewModel();
 
-            CreateProjectOutputBoundary presenter = new CreateProjectPresenter(createModel) {
-                @Override
-                public void prepareSuccessView(use_case.create_project.CreateProjectOutputData data) {
-                    super.prepareSuccessView(data);
-                    entity.Project project = savedProjectsDAO.getCurrentProject();
-                    savedProjectsDAO.markDirty(project.getId());
-                    dialog.dispose();
-                    openProjectPresenter.prepareSuccessView(
-                            new use_case.open_project.OpenProjectOutputData(project));
-                }
-            };
+            CreateProjectOutputBoundary presenter =
+                    new CreateProjectPresenter(createModel) {
+                    @Override
+                    public void prepareSuccessView(
+                            use_case.create_project.CreateProjectOutputData data) {
+                        super.prepareSuccessView(data);
+                        entity.Project project = savedProjectsDAO.getCurrentProject();
+                        savedProjectsDAO.markDirty(project.getId());
+                        dialog.dispose();
+                        openProjectPresenter.prepareSuccessView(
+                                new use_case.open_project.OpenProjectOutputData(project));
+                    }
+                };
 
             CreateProjectInputBoundary interactor = new CreateProjectInteractor(
                     savedProjectsDAO, presenter, userDAO);
@@ -260,6 +270,7 @@ public class AppBuilder {
         return this;
     }
 
+    /** Adds the browse community use case and related views to the application. */
     public AppBuilder addCommunityViewAndUseCase() {
         BrowseCommunityOutputBoundary presenter = new BrowseCommunityPresenter(communityViewModel);
         BrowseCommunityInputBoundary interactor = new BrowseCommunityInteractor(
@@ -282,6 +293,7 @@ public class AppBuilder {
         return this;
     }
 
+    /** Adds the logout use case to the application. */
     public AppBuilder addLogoutUseCase() {
         LogoutOutputBoundary presenter = new LogoutPresenter(
                 loginViewModel, homeViewModel, viewManagerModel);
@@ -307,7 +319,7 @@ public class AppBuilder {
         }
     }
 
-    // Canvas
+    /** Adds the canvas view to the application. */
     public AppBuilder addCanvasView() {
         canvasView = new CanvasView(
                 canvasViewModel,
@@ -328,41 +340,55 @@ public class AppBuilder {
         return this;
     }
 
+    /** Adds the free draw use case to the application. */
     public AppBuilder addFreeDrawUseCase() {
-        FreeDrawOutputBoundary presenter = new FreeDrawPresenter(freeDrawViewModel, canvasViewModel);
-        FreeDrawInputBoundary interactor = new FreeDrawInteractor(savedProjectsDAO, presenter, editHistory);
+        FreeDrawOutputBoundary presenter =
+                new FreeDrawPresenter(freeDrawViewModel, canvasViewModel);
+        FreeDrawInputBoundary interactor =
+                new FreeDrawInteractor(savedProjectsDAO, presenter, editHistory);
         canvasView.setFreeDrawController(new FreeDrawController(interactor));
         return this;
     }
 
+    /** Adds the draw shape use case to the application. */
     public AppBuilder addDrawShapeUseCase() {
-        DrawShapeOutputBoundary presenter = new DrawShapePresenter(drawShapeViewModel, canvasViewModel);
-        DrawShapeInputBoundary interactor = new DrawShapeInteractor(savedProjectsDAO, presenter, editHistory);
+        DrawShapeOutputBoundary presenter =
+                new DrawShapePresenter(drawShapeViewModel, canvasViewModel);
+        DrawShapeInputBoundary interactor =
+                new DrawShapeInteractor(savedProjectsDAO, presenter, editHistory);
         canvasView.setDrawShapeController(new DrawShapeController(interactor));
         return this;
     }
 
+    /** Adds the move shape use case to the application. */
     public AppBuilder addMoveShapeUseCase() {
-        MoveShapeOutputBoundary presenter = new MoveShapePresenter(drawShapeViewModel, canvasViewModel);
-        MoveShapeInputBoundary interactor = new MoveShapeInteractor(savedProjectsDAO, presenter, editHistory);
+        MoveShapeOutputBoundary presenter =
+                new MoveShapePresenter(drawShapeViewModel, canvasViewModel);
+        MoveShapeInputBoundary interactor =
+                new MoveShapeInteractor(savedProjectsDAO, presenter, editHistory);
         canvasView.setMoveShapeController(new MoveShapeController(interactor));
         return this;
     }
 
+    /** Adds the move stroke use case to the application. */
     public AppBuilder addMoveStrokeUseCase() {
-        MoveStrokeOutputBoundary presenter = new MoveStrokePresenter(freeDrawViewModel, canvasViewModel);
+        MoveStrokeOutputBoundary presenter =
+                new MoveStrokePresenter(freeDrawViewModel, canvasViewModel);
         MoveStrokeInputBoundary interactor = new MoveStrokeInteractor(savedProjectsDAO, presenter);
         canvasView.setMoveStrokeController(new MoveStrokeController(interactor));
         return this;
     }
 
+    /** Adds the edit image use case to the application. */
     public AppBuilder addEditImageUseCase() {
         EditImageOutputBoundary presenter = new EditImagePresenter(canvasViewModel);
-        EditImageInputBoundary interactor = new EditImageInteractor(savedProjectsDAO, presenter, editHistory);
+        EditImageInputBoundary interactor =
+                new EditImageInteractor(savedProjectsDAO, presenter, editHistory);
         canvasView.setEditImageController(new EditImageController(interactor));
         return this;
     }
 
+    /** Adds the import image use case to the application. */
     public AppBuilder addImportImageUseCase() {
         ImportImageOutputBoundary presenter = new ImportImagePresenter(canvasViewModel);
         ImportImageInputBoundary interactor = new ImportImageInteractor(
@@ -371,31 +397,41 @@ public class AppBuilder {
         return this;
     }
 
+    /** Adds the search for image use case to the application. */
     public AppBuilder addSearchForImageUseCase() {
-        SearchForImageOutputBoundary presenter = new SearchForImagePresenter(searchForImageViewModel);
-        SearchForImageInputBoundary interactor = new SearchForImageInteractor(searchImageDAO, presenter);
+        SearchForImageOutputBoundary presenter =
+                new SearchForImagePresenter(searchForImageViewModel);
+        SearchForImageInputBoundary interactor =
+                new SearchForImageInteractor(searchImageDAO, presenter);
         canvasView.setSearchForImageController(new SearchForImageController(interactor));
         return this;
     }
 
+    /** Adds the manage layers use case to the application. */
     public AppBuilder addManageLayersUseCase() {
         manageLayersPresenter = new ManageLayersPresenter(canvasViewModel);
-        ManageLayersInputBoundary interactor = new ManageLayersInteractor(savedProjectsDAO, editHistory, manageLayersPresenter);
+        ManageLayersInputBoundary interactor =
+                new ManageLayersInteractor(savedProjectsDAO, editHistory, manageLayersPresenter);
         canvasView.setManageLayersController(new ManageLayersController(interactor));
         return this;
     }
 
+    /** Adds the generate colour palette use case to the application. */
     public AppBuilder addColourPaletteUseCases() {
-        GeneratePaletteOutputBoundary generatePresenter = new GeneratePalettePresenter(colourPaletteViewModel);
-        GeneratePaletteInputBoundary generateInteractor = new GeneratePaletteInteractor(colorApiDAO, generatePresenter);
+        GeneratePaletteOutputBoundary generatePresenter =
+                new GeneratePalettePresenter(colourPaletteViewModel);
+        GeneratePaletteInputBoundary generateInteractor =
+                new GeneratePaletteInteractor(colorApiDAO, generatePresenter);
         canvasView.setGeneratePaletteController(new GeneratePaletteController(generateInteractor));
 
         SavePaletteOutputBoundary savePresenter = new SavePalettePresenter(colourPaletteViewModel);
-        SavePaletteInputBoundary saveInteractor = new SavePaletteInteractor(savedProjectsDAO, savePresenter);
+        SavePaletteInputBoundary saveInteractor =
+                new SavePaletteInteractor(savedProjectsDAO, savePresenter);
         canvasView.setSavePaletteController(new SavePaletteController(saveInteractor));
         return this;
     }
 
+    /** Adds the undo/redo use case to the application. */
     public AppBuilder addUndoRedoUseCase() {
         UndoRedoOutputBoundary presenter = new UndoRedoPresenter(canvasViewModel);
         UndoRedoInputBoundary interactor = new UndoRedoInteractor(editHistory, presenter);
@@ -434,20 +470,25 @@ public class AppBuilder {
         return this;
     }
 
+    /** Adds the save project use case to the application. */
     public AppBuilder addSaveProjectUseCase() {
         SaveProjectOutputBoundary presenter = new SaveProjectPresenter(canvasViewModel);
-        SaveProjectInputBoundary interactor = new SaveProjectInteractor(savedProjectsDAO, presenter);
+        SaveProjectInputBoundary interactor =
+                new SaveProjectInteractor(savedProjectsDAO, presenter);
         canvasView.setSaveProjectController(new SaveProjectController(interactor));
         return this;
     }
 
+    /** Adds the export project use case to the application. */
     public AppBuilder addExportProjectUseCase() {
         ExportProjectOutputBoundary presenter = new ExportProjectPresenter(canvasViewModel);
-        ExportProjectInputBoundary interactor = new ExportProjectInteractor(exportDAO, savedProjectsDAO, presenter);
+        ExportProjectInputBoundary interactor =
+                new ExportProjectInteractor(exportDAO, savedProjectsDAO, presenter);
         canvasView.setExportProjectController(new ExportProjectController(interactor));
         return this;
     }
 
+    /** Adds the publish project use case to the application. */
     public AppBuilder addPublishProjectUseCase() {
         PublishProjectOutputBoundary presenter = new PublishProjectPresenter(canvasViewModel);
         PublishProjectInputBoundary interactor = new PublishProjectInteractor(
