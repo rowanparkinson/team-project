@@ -4,13 +4,13 @@ import entity.Drawing;
 import entity.Layer;
 import entity.Project;
 import entity.Stroke;
+import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.List;
 import use_case.undo_redo.AddStrokeCommand;
 import use_case.undo_redo.CreateLayerCommand;
 import use_case.undo_redo.EditHistory;
 
-import java.awt.geom.Point2D;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * The Free Draw Interactor.
@@ -34,13 +34,12 @@ public class FreeDrawInteractor implements FreeDrawInputBoundary {
 
         if (project == null) {
             freeDrawPresenter.prepareFailView("No project is open.");
-        }
-        else if (freeDrawInputData.getPoints().isEmpty()) {
+        } else if (freeDrawInputData.getPoints().isEmpty()) {
             freeDrawPresenter.prepareFailView("A stroke needs at least one point.");
-        }
-        else {
+        } else {
             try {
-                final Stroke stroke = new Stroke(freeDrawInputData.getColour(), freeDrawInputData.getWidth());
+                final Stroke stroke = new Stroke(freeDrawInputData.getColour(),
+                        freeDrawInputData.getWidth());
                 for (Point2D.Double point : freeDrawInputData.getPoints()) {
                     stroke.addPoint(point.x, point.y);
                 }
@@ -53,10 +52,10 @@ public class FreeDrawInteractor implements FreeDrawInputBoundary {
                     drawing = new Drawing(name);
                     drawing.addStroke(stroke);
 
-                    CreateLayerCommand drawingCommand = new CreateLayerCommand(project.getCanvas(), drawing);
+                    CreateLayerCommand drawingCommand = new CreateLayerCommand(project.getCanvas(),
+                            drawing);
                     editHistory.execute(drawingCommand);
-                }
-                else {
+                } else {
                     AddStrokeCommand strokeCommand = new AddStrokeCommand(drawing, stroke);
                     editHistory.execute(strokeCommand);
                 }
@@ -67,11 +66,11 @@ public class FreeDrawInteractor implements FreeDrawInputBoundary {
                 }
 
                 final FreeDrawOutputData freeDrawOutputData = new FreeDrawOutputData(
-                        drawing.getLayerId(), stroke.getStrokeId(), stroke.getColour(), stroke.getWidth(), stroke.getPoints(),
+                        drawing.getLayerId(), stroke.getStrokeId(), stroke.getColour(),
+                        stroke.getWidth(), stroke.getPoints(),
                         layerNames);
                 freeDrawPresenter.prepareSuccessView(freeDrawOutputData);
-            }
-            catch (IllegalArgumentException ex) {
+            } catch (IllegalArgumentException ex) {
                 // Stroke rejects invalid colours and non-positive widths
                 freeDrawPresenter.prepareFailView(ex.getMessage());
             }
@@ -80,6 +79,7 @@ public class FreeDrawInteractor implements FreeDrawInputBoundary {
 
     /**
      * Finds the drawing layer with the given id on the project's canvas.
+     *
      * @return the drawing, or null if the id is null, the layer is gone, or it isn't a drawing
      */
     private Drawing findDrawing(Project project, String layerId) {

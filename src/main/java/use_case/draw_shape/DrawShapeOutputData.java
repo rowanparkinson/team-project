@@ -17,8 +17,9 @@ public class DrawShapeOutputData {
     private final boolean visible;
     private final List<String> layerNames;
 
-    public DrawShapeOutputData(String layerId, String shapeType, String colour, double width,
-                               double size, double x, double y, boolean visible, List<String> layerNames) {
+    public DrawShapeOutputData(String layerId, String shapeType, String colour,
+                               double width, double size, double x, double y,
+                               boolean visible, List<String> layerNames) {
         this.layerId = layerId;
         this.shapeType = shapeType;
         this.colour = colour;

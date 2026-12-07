@@ -5,15 +5,17 @@ import entity.Drawing;
 import entity.Image;
 import entity.Layer;
 import entity.Project;
-import entity.Stroke;
 import entity.Shape;
+import entity.Stroke;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** A snapshot of display data; no Project/Canvas/Layer references leave this DTO. */
+/**
+ * Output data for the open project use case. Project is built using this data.
+ */
 public class OpenProjectOutputData {
     public final String projectId;
     public final String projectName;
@@ -30,10 +32,15 @@ public class OpenProjectOutputData {
         height = canvas.getHeight();
         backgroundColour = canvas.getBackgroundColor();
         List<LayerData> result = new ArrayList<>();
-        for (Layer layer : canvas.getLayers()) { result.add(new LayerData(layer)); }
+        for (Layer layer : canvas.getLayers()) {
+            result.add(new LayerData(layer));
+        }
         layers = Collections.unmodifiableList(result);
     }
 
+    /**
+     * Creates the display data for a project layer.
+     */
     public static class LayerData {
         public final String id;
         public final String name;
@@ -48,6 +55,8 @@ public class OpenProjectOutputData {
         public final String shapeColour;
         public final double shapeWidth;
         public final double shapeSize;
+
+
         LayerData(Layer layer) {
             drawing = layer instanceof Drawing;
             Shape shape = layer instanceof Shape ? (Shape) layer : null;
@@ -72,17 +81,23 @@ public class OpenProjectOutputData {
         }
     }
 
+    /**
+     * Creates the display data for a project stroke.
+     */
     public static class StrokeData {
         public final String id;
         public final String colour;
         public final double width;
         public final List<Point2D.Double> points;
+
         StrokeData(Stroke stroke) {
             id = stroke.getStrokeId();
             colour = stroke.getColour();
             width = stroke.getWidth();
             List<Point2D.Double> result = new ArrayList<>();
-            for (Point2D.Double p : stroke.getPoints()) { result.add(new Point2D.Double(p.x, p.y)); }
+            for (Point2D.Double p : stroke.getPoints()) {
+                result.add(new Point2D.Double(p.x, p.y));
+            }
             points = Collections.unmodifiableList(result);
         }
     }

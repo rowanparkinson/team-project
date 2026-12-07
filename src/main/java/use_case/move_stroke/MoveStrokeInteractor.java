@@ -26,8 +26,7 @@ public class MoveStrokeInteractor implements MoveStrokeInputBoundary {
 
         if (stroke == null) {
             moveStrokePresenter.prepareFailView("That stroke no longer exists.");
-        }
-        else {
+        } else {
             stroke.moveBy(moveStrokeInputData.getDx(), moveStrokeInputData.getDy());
             projectDataAccessObject.save(project);
 
@@ -39,6 +38,7 @@ public class MoveStrokeInteractor implements MoveStrokeInputBoundary {
 
     /**
      * Finds a stroke on the drawing layer with the given id.
+     *
      * @return the stroke, or null if the layer or stroke doesn't exist
      */
     private Stroke findStroke(Project project, String layerId, String strokeId) {

@@ -22,7 +22,7 @@ public class ExportProjectInteractor implements ExportProjectInputBoundary {
 
     @Override
     public void execute(ExportProjectInputData inputData) {
-        Project project = loadedProjectDataAccessObject.getProject(inputData.getProjectID());
+        Project project = loadedProjectDataAccessObject.getProject(inputData.getProjectId());
         if (project == null) {
             presenter.prepareFailView("No open project to export.");
             return;

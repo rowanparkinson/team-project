@@ -1,24 +1,27 @@
 package use_case.create_project;
 
+/**
+ * Output data for a successfully created project.
+ */
 public class CreateProjectOutputData {
-    private final String projectID;
+    private final String projectId;
     private final String projectName;
     private final int width;
     private final int height;
 
     public CreateProjectOutputData(
-            String projectID,
+            String projectId,
             String projectName,
             int width,
             int height) {
-        this.projectID = projectID;
+        this.projectId = projectId;
         this.projectName = projectName;
         this.width = width;
         this.height = height;
     }
 
-    public String getProjectID() {
-        return projectID;
+    public String getProjectId() {
+        return projectId;
     }
 
     public String getProjectName() {

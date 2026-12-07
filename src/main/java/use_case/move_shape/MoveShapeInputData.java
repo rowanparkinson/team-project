@@ -10,6 +10,8 @@ public class MoveShapeInputData {
     private final double newY;
 
     /**
+     * Creates the Input Data object.
+     *
      * @param layerId the id of the shape's layer
      * @param newX the new x position of the shape's top-left corner
      * @param newY the new y position of the shape's top-left corner

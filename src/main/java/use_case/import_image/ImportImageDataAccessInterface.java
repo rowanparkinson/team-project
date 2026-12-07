@@ -5,6 +5,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 
+/**
+ * DAO interface for the Import Image Use Case.
+ */
 public interface ImportImageDataAccessInterface {
 
     boolean isValidImage(File file);

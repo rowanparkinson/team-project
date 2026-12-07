@@ -1,9 +1,12 @@
 package use_case.open_project;
 
 import entity.Project;
-import use_case.authentication.UserSession;
 import java.io.IOException;
+import use_case.authentication.UserSession;
 
+/**
+ * Interactor for the open project use case. Finds an existing project in local storage.
+ */
 public class OpenProjectInteractor implements OpenProjectInputBoundary {
     private final OpenProjectDataAccessInterface dataAccess;
     private final OpenProjectOutputBoundary presenter;
@@ -26,7 +29,9 @@ public class OpenProjectInteractor implements OpenProjectInputBoundary {
 
     @Override
     public void refreshProjects() {
-        if (!loggedIn()) { return; }
+        if (!loggedIn()) {
+            return;
+        }
         try {
             presenter.prepareProjectListView(dataAccess.listSavedProjects());
         } catch (IOException exception) {
@@ -36,7 +41,9 @@ public class OpenProjectInteractor implements OpenProjectInputBoundary {
 
     @Override
     public void execute(OpenProjectInputData inputData) {
-        if (!loggedIn()) { return; }
+        if (!loggedIn()) {
+            return;
+        }
         if (inputData == null || inputData.getProjectId() == null
                 || inputData.getProjectId().isBlank()) {
             presenter.prepareFailView("Please select a project.");

@@ -20,8 +20,8 @@ public class DrawShapeInputData {
      * @param centreY the y position of the shape's centre
      * @param size the width and height of the shape, from how far the user dragged
      */
-    public DrawShapeInputData(String shapeType, String colour, String width, double centreX, double centreY,
-                              double size) {
+    public DrawShapeInputData(String shapeType, String colour, String width, double centreX,
+                              double centreY, double size) {
         this.shapeType = shapeType;
         this.colour = colour;
         this.width = width;

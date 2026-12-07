@@ -1,9 +1,9 @@
 package use_case.undo_redo;
 
-import java.util.Objects;
-
 import entity.Canvas;
 import entity.Layer;
+import java.util.Objects;
+
 
 /**
  * Deletes a layer and restores its original index on undo.

@@ -1,10 +1,12 @@
 package use_case.import_image;
 
-import entity.Canvas;
-
 import java.awt.image.BufferedImage;
 import java.util.List;
 
+/**
+ * Output data for the import image use case, includes the imageId, image, and the
+ * Canvas' current layers.
+ */
 public class ImportImageOutputData {
     private final String imageId;
     private final BufferedImage image;
@@ -17,10 +19,16 @@ public class ImportImageOutputData {
         this.layerNames = layerNames;
     }
 
-    public String getImageId() {return this.imageId;}
+    public String getImageId() {
+        return this.imageId;
+    }
 
-    public BufferedImage getImage() {return this.image;}
+    public BufferedImage getImage() {
+        return this.image;
+    }
 
-    public List<String> getLayerNames() {return this.layerNames;}
+    public List<String> getLayerNames() {
+        return this.layerNames;
+    }
 
 }

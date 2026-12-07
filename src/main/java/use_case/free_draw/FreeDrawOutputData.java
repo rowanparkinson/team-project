@@ -15,7 +15,8 @@ public class FreeDrawOutputData {
     private final List<Point2D.Double> points;
     private final List<String> layerNames;
 
-    public FreeDrawOutputData(String layerId, String strokeId, String colour, double width, List<Point2D.Double> points,
+    public FreeDrawOutputData(String layerId, String strokeId, String colour,
+                              double width, List<Point2D.Double> points,
                               List<String> layerNames) {
         this.layerId = layerId;
         this.strokeId = strokeId;

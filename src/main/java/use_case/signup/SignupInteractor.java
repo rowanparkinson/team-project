@@ -1,12 +1,11 @@
 package use_case.signup;
 
 import entity.User;
-import use_case.authentication.PasswordHasher;
-
 import java.io.UncheckedIOException;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
+import use_case.authentication.PasswordHasher;
 
 /**
  * Validates registration details and saves a new account.
@@ -78,12 +77,10 @@ public class SignupInteractor implements SignupInputBoundary {
                     passwordHasher.hash(password)
             );
             userDataAccess.save(user);
-        }
-        catch (IllegalArgumentException exception) {
+        } catch (IllegalArgumentException exception) {
             presenter.prepareFailView(exception.getMessage());
             return;
-        }
-        catch (UncheckedIOException exception) {
+        } catch (UncheckedIOException exception) {
             presenter.prepareFailView(
                     "Could not save your account. Please try again.");
             return;

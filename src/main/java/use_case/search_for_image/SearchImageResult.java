@@ -2,6 +2,9 @@ package use_case.search_for_image;
 
 import java.awt.image.BufferedImage;
 
+/**
+ * Temporary class for storing the data associated with a selected searched image.
+ */
 public class SearchImageResult {
 
     private final String photoId;

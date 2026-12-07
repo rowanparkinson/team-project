@@ -2,6 +2,9 @@ package use_case.import_image;
 
 import java.io.File;
 
+/**
+ * Input data for a local image File.
+ */
 public class ImportImageInputData {
     private final File selectedFile;
     private final String currentProjectId;
@@ -11,7 +14,11 @@ public class ImportImageInputData {
         this.currentProjectId = currentProjectId;
     }
 
-    String getProjectID() { return currentProjectId; }
+    String getProjectId() {
+        return currentProjectId;
+    }
 
-    File getSelectedFile() { return selectedFile; }
+    File getSelectedFile() {
+        return selectedFile;
+    }
 }

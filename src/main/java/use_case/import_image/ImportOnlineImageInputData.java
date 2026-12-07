@@ -1,5 +1,8 @@
 package use_case.import_image;
 
+/**
+ * Input data for an online image returned by Unsplash.
+ */
 public class ImportOnlineImageInputData {
     private final String photoId;
     private final String projectId;
@@ -9,7 +12,11 @@ public class ImportOnlineImageInputData {
         this.projectId = projectId;
     }
 
-    String getProjectId() {return this.projectId;}
+    String getProjectId() {
+        return this.projectId;
+    }
 
-    String getPhotoId() {return this.photoId;}
+    String getPhotoId() {
+        return this.photoId;
+    }
 }

@@ -14,8 +14,10 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
     private final UserSession userSession;
 
     public PublishProjectInteractor(LocalDataAccessInterface localDataAccessInterface,
-                                    PublishProjectDataAccessInterface publishProjectDataAccessInterface,
-                                    PublishProjectOutputBoundary publishProjectOutputBoundary, UserSession userSession) {
+                                    PublishProjectDataAccessInterface
+                                            publishProjectDataAccessInterface,
+                                    PublishProjectOutputBoundary publishProjectOutputBoundary,
+                                    UserSession userSession) {
         this.localDataAccessObject = localDataAccessInterface;
         this.communityDataAccessObject = publishProjectDataAccessInterface;
         this.publishProjectPresenter = publishProjectOutputBoundary;
@@ -40,13 +42,13 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
                 if (project.getIsPublished()) {
                     republishProject(project, inputData.getProjectId(), inputData.getName(),
                             inputData.getDescription(), user.getUserId(), user.getDisplayName());
-                }
-                else {
+                } else {
                     publishProject(project, inputData.getProjectId(), inputData.getName(),
                             inputData.getDescription(), user.getUserId(), user.getDisplayName());
                 }
 
-                final PublishProjectOutputData outputData = new PublishProjectOutputData(project.getName());
+                final PublishProjectOutputData outputData =
+                        new PublishProjectOutputData(project.getName());
                 publishProjectPresenter.prepareSuccessView(outputData);
             }
         }
@@ -56,12 +58,16 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
         return localDataAccessObject.findProject(projectId);
     }
 
-    private void publishProject(Project project, String projectId, String name, String description, String userId, String displayName) {
+    private void publishProject(Project project, String projectId, String name,
+                                String description, String userId, String displayName) {
         project.updateIsPublished();
-        communityDataAccessObject.addToCommunity(project, projectId, name, description, userId, displayName);
+        communityDataAccessObject.addToCommunity(project, projectId, name,
+                description, userId, displayName);
     }
 
-    private void republishProject(Project project, String projectId, String name, String description, String userId, String displayName) {
-        communityDataAccessObject.modifyInCommunity(project, projectId, name, description, userId, displayName);
+    private void republishProject(Project project, String projectId, String name,
+                                  String description, String userId, String displayName) {
+        communityDataAccessObject.modifyInCommunity(project, projectId, name,
+                description, userId, displayName);
     }
 }

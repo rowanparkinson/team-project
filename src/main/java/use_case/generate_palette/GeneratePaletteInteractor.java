@@ -17,8 +17,9 @@ public class GeneratePaletteInteractor implements GeneratePaletteInputBoundary {
     private final GeneratePaletteDataAccessInterface colourSchemeDataAccessObject;
     private final GeneratePaletteOutputBoundary generatePalettePresenter;
 
-    public GeneratePaletteInteractor(GeneratePaletteDataAccessInterface generatePaletteDataAccessInterface,
-                                     GeneratePaletteOutputBoundary generatePaletteOutputBoundary) {
+    public GeneratePaletteInteractor(
+            GeneratePaletteDataAccessInterface generatePaletteDataAccessInterface,
+            GeneratePaletteOutputBoundary generatePaletteOutputBoundary) {
         this.colourSchemeDataAccessObject = generatePaletteDataAccessInterface;
         this.generatePalettePresenter = generatePaletteOutputBoundary;
     }
@@ -29,27 +30,27 @@ public class GeneratePaletteInteractor implements GeneratePaletteInputBoundary {
         final String schemeType = generatePaletteInputData.getSchemeType();
 
         if (baseColour == null || !baseColour.trim().matches("#[0-9A-Fa-f]{6}")) {
-            generatePalettePresenter.prepareFailView("Base colour must be a hex code like #FFFFFF.");
-        }
-        else if (schemeType == null || !SCHEME_TYPES.contains(schemeType)) {
+            generatePalettePresenter.prepareFailView(
+                    "Base colour must be a hex code like #FFFFFF.");
+        } else if (schemeType == null || !SCHEME_TYPES.contains(schemeType)) {
             generatePalettePresenter.prepareFailView("Please choose a scheme type.");
-        }
-        else {
+        } else {
             final String base = baseColour.trim().toUpperCase();
             try {
-                final List<String> colours = colourSchemeDataAccessObject.getScheme(base, schemeType, COLOUR_COUNT);
+                final List<String> colours = colourSchemeDataAccessObject.getScheme(
+                        base, schemeType, COLOUR_COUNT);
                 if (colours.isEmpty()) {
-                    generatePalettePresenter.prepareFailView("No colours were returned. Please try again.");
-                }
-                else {
+                    generatePalettePresenter.prepareFailView(
+                            "No colours were returned. Please try again.");
+                } else {
                     final GeneratePaletteOutputData generatePaletteOutputData =
                             new GeneratePaletteOutputData(base, schemeType, colours);
                     generatePalettePresenter.prepareSuccessView(generatePaletteOutputData);
                 }
-            }
-            catch (RuntimeException ex) {
+            } catch (RuntimeException ex) {
                 generatePalettePresenter.prepareFailView(
-                        "Couldn't reach The Color API. Check your internet connection and try again.");
+                        "Couldn't reach The Color API. Check your internet "
+                                     + "connection and try again.");
             }
         }
     }

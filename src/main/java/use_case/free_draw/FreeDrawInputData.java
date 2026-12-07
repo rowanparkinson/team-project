@@ -14,7 +14,8 @@ public class FreeDrawInputData {
     private final double width;
     private final List<Point2D.Double> points;
 
-    public FreeDrawInputData(String layerId, String colour, double width, List<Point2D.Double> points) {
+    public FreeDrawInputData(String layerId, String colour,
+                             double width, List<Point2D.Double> points) {
         this.layerId = layerId;
         this.colour = colour;
         this.width = width;

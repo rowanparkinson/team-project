@@ -9,6 +9,7 @@ public interface LocalDataAccessInterface {
 
     /**
      * Convert the saved data into project and return it.
+     *
      * @param projectId the project id of the project for publishing
      * @return project of the matching id saved in the local data
      */

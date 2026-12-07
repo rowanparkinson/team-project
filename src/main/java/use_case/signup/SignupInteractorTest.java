@@ -1,12 +1,11 @@
 package use_case.signup;
 
+import entity.User;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-
-import entity.User;
 import use_case.authentication.PasswordHasher;
 
 /**
@@ -51,17 +50,17 @@ public class SignupInteractorTest {
 
     private static void testInvalidRequests() {
         SignupInputData[] invalidRequests = {
-                null,
-                new SignupInputData("", "a@example.com", "abc", "abc"),
-                new SignupInputData("Elya", "", "abc", "abc"),
-                new SignupInputData("Elya", "a@example.com", "", ""),
-                new SignupInputData("Elya", "a@example.com", "abc", ""),
-                new SignupInputData(null, "a@example.com", "abc", "abc"),
-                new SignupInputData("Elya", null, "abc", "abc"),
-                new SignupInputData("Elya", "a@example.com", null, "abc"),
-                new SignupInputData("Elya", "a@example.com", "abc", null),
-                new SignupInputData("Elya", "invalid", "abc", "abc"),
-                new SignupInputData("Elya", "a@example.com", "abc", "different")
+            null,
+            new SignupInputData("", "a@example.com", "abc", "abc"),
+            new SignupInputData("Elya", "", "abc", "abc"),
+            new SignupInputData("Elya", "a@example.com", "", ""),
+            new SignupInputData("Elya", "a@example.com", "abc", ""),
+            new SignupInputData(null, "a@example.com", "abc", "abc"),
+            new SignupInputData("Elya", null, "abc", "abc"),
+            new SignupInputData("Elya", "a@example.com", null, "abc"),
+            new SignupInputData("Elya", "a@example.com", "abc", null),
+            new SignupInputData("Elya", "invalid", "abc", "abc"),
+            new SignupInputData("Elya", "a@example.com", "abc", "different")
         };
 
         for (int index = 0; index < invalidRequests.length; index++) {

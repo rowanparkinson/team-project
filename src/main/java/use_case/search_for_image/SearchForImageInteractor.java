@@ -2,11 +2,15 @@ package use_case.search_for_image;
 
 import java.util.List;
 
+/**
+ * Interactor for the search for image use case.
+ */
 public class SearchForImageInteractor implements SearchForImageInputBoundary {
     private final SearchForImageDataAccessInterface searchForImageDataAccessObject;
     private final SearchForImageOutputBoundary searchForImagePresenter;
 
-    public SearchForImageInteractor(SearchForImageDataAccessInterface searchForImageDataAccessObject,
+    public SearchForImageInteractor(SearchForImageDataAccessInterface
+                                            searchForImageDataAccessObject,
                                     SearchForImageOutputBoundary searchForImagePresenter) {
         this.searchForImageDataAccessObject = searchForImageDataAccessObject;
         this.searchForImagePresenter = searchForImagePresenter;
