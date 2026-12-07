@@ -1,9 +1,12 @@
 package interface_adapter.edit_image;
 
-import entity.Image;
 import use_case.edit_image.EditImageInputBoundary;
 import use_case.edit_image.EditImageInputData;
 
+/**
+ * Controller for handling image editing requests, including moving
+ * and scaling images.
+ */
 public class EditImageController {
 
     private final EditImageInputBoundary interactor;

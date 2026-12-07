@@ -3,6 +3,9 @@ package interface_adapter.home;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The view model for the Home View.
+ */
 public class HomeViewModel {
     public static final String VIEW_NAME = "Home";
     private final List<HomeViewModelListener> listeners = new ArrayList<>();

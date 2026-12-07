@@ -1,14 +1,19 @@
 package interface_adapter.search_for_image;
 
-import interface_adapter.canvas.CanvasState;
 import use_case.search_for_image.SearchForImageOutputBoundary;
 import use_case.search_for_image.SearchForImageOutputData;
 
+/**
+ * Presenter for image search operations that updates the search view model
+ * with search results or error messages.
+ */
 public class SearchForImagePresenter implements SearchForImageOutputBoundary {
 
     private final SearchForImageViewModel viewModel;
 
-    public SearchForImagePresenter(SearchForImageViewModel viewModel) { this.viewModel = viewModel;}
+    public SearchForImagePresenter(SearchForImageViewModel viewModel) {
+        this.viewModel = viewModel;
+    }
 
     @Override
     public void prepareSuccessView(SearchForImageOutputData outputData) {

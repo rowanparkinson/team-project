@@ -1,9 +1,11 @@
 package interface_adapter.search_for_image;
 
+import java.util.List;
 import use_case.search_for_image.SearchImageResult;
 
-import java.util.List;
-
+/**
+ * The state for the Search for Image view model.
+ */
 public class SearchForImageState {
     private List<SearchImageResult> results;
     private SearchImageResult selectedResult;

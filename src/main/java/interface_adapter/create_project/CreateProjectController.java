@@ -1,7 +1,11 @@
 package interface_adapter.create_project;
+
 import use_case.create_project.CreateProjectInputBoundary;
 import use_case.create_project.CreateProjectInputData;
 
+/**
+ * Controller for the Create Project Use Case.
+ */
 public class CreateProjectController {
     private final CreateProjectInputBoundary interactor;
 

@@ -13,7 +13,8 @@ public class DrawShapePresenter implements DrawShapeOutputBoundary {
     private final DrawShapeViewModel drawShapeViewModel;
     private final CanvasViewModel canvasViewModel;
 
-    public DrawShapePresenter(DrawShapeViewModel drawShapeViewModel, CanvasViewModel canvasViewModel) {
+    public DrawShapePresenter(DrawShapeViewModel drawShapeViewModel,
+                              CanvasViewModel canvasViewModel) {
         this.drawShapeViewModel = drawShapeViewModel;
         this.canvasViewModel = canvasViewModel;
     }
@@ -22,8 +23,9 @@ public class DrawShapePresenter implements DrawShapeOutputBoundary {
     public void prepareSuccessView(DrawShapeOutputData outputData) {
         final DrawShapeState drawShapeState = drawShapeViewModel.getState();
         final CanvasState canvasState = canvasViewModel.getState();
-        canvasState.addDrawnShape(outputData.getLayerId(), outputData.getShapeType(), outputData.getColour(),
-                outputData.getWidth(), outputData.getSize(), outputData.getX(), outputData.getY(), outputData.isVisible());
+        canvasState.addDrawnShape(outputData.getLayerId(), outputData.getShapeType(),
+                outputData.getColour(), outputData.getWidth(), outputData.getSize(),
+                outputData.getX(), outputData.getY(), outputData.isVisible());
         drawShapeState.setLayerNames(outputData.getLayerNames());
         canvasState.setLayerNames(outputData.getLayerNames());
         drawShapeState.setError(null);

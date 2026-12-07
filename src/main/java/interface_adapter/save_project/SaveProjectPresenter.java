@@ -5,8 +5,10 @@ import interface_adapter.canvas.CanvasViewModel;
 import use_case.save_project.SaveProjectOutputBoundary;
 import use_case.save_project.SaveProjectOutputData;
 
-public class SaveProjectPresenter
-        implements SaveProjectOutputBoundary {
+/**
+ * Presenter for project saving operations that updates the canvas view model.
+ */
+public class SaveProjectPresenter implements SaveProjectOutputBoundary {
 
     private final CanvasViewModel viewModel;
 
@@ -15,8 +17,7 @@ public class SaveProjectPresenter
     }
 
     @Override
-    public void prepareSuccessView(
-            SaveProjectOutputData outputData) {
+    public void prepareSuccessView(SaveProjectOutputData outputData) {
         CanvasState state = viewModel.getState();
 
         state.setErrorMessage("");

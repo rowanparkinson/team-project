@@ -1,8 +1,5 @@
 package interface_adapter.free_draw;
 
-import interface_adapter.canvas.CanvasState;
-
-import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

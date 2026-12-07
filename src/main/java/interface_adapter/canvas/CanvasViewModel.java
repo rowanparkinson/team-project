@@ -3,6 +3,9 @@ package interface_adapter.canvas;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The View Model for the Canvas View.
+ */
 public class CanvasViewModel {
 
     public static final String VIEW_NAME = "canvas";
@@ -14,6 +17,7 @@ public class CanvasViewModel {
     public CanvasState getState() {
         return this.state;
     }
+
     public void setState(CanvasState state) {
         this.state = state;
     }

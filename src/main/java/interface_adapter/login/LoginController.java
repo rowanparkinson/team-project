@@ -1,7 +1,6 @@
 package interface_adapter.login;
 
 import java.util.Objects;
-
 import use_case.login.LoginInputBoundary;
 import use_case.login.LoginInputData;
 

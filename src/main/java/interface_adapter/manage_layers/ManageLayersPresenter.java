@@ -4,12 +4,14 @@ import entity.*;
 import interface_adapter.canvas.CanvasState;
 import interface_adapter.canvas.CanvasViewModel;
 import interface_adapter.canvas.DrawnLayer;
+import java.util.ArrayList;
+import java.util.List;
 import use_case.manage_layers.ManageLayersOutputBoundary;
 import use_case.manage_layers.ManageLayersOutputData;
 
-import java.util.ArrayList;
-import java.util.List;
-
+/**
+ * Presenter for layer management operations that updates the canvas view model.
+ */
 public class ManageLayersPresenter implements ManageLayersOutputBoundary {
 
     private final CanvasViewModel canvasViewModel;
@@ -34,15 +36,17 @@ public class ManageLayersPresenter implements ManageLayersOutputBoundary {
             } else if (layer instanceof Shape) {
                 final Shape shape = (Shape) layer;
                 drawnLayers.add(new CanvasState.DrawnShape(
-                        shape.getLayerId(), shape.getType().toString(), shape.getColour(), shape.getWidth(), shape.getSize(),
+                        shape.getLayerId(), shape.getType().toString(), shape.getColour(),
+                        shape.getWidth(), shape.getSize(),
                         shape.getX(), shape.getY(), shape.isVisible()
                 ));
             } else if (layer instanceof Drawing) {
                 final Drawing drawing = (Drawing) layer;
                 final List<CanvasState.DrawnStroke> strokes = new ArrayList<>();
-                for (Stroke stroke: drawing.getStrokes()) {
+                for (Stroke stroke : drawing.getStrokes()) {
                     strokes.add(new CanvasState.DrawnStroke(
-                            drawing.getLayerId(), stroke.getStrokeId(), stroke.getColour(), stroke.getWidth(), stroke.getPoints()
+                            drawing.getLayerId(), stroke.getStrokeId(), stroke.getColour(),
+                            stroke.getWidth(), stroke.getPoints()
                     ));
                 }
                 drawnLayers.add(new CanvasState.DrawnDrawing(

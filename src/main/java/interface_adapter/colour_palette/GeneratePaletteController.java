@@ -15,6 +15,7 @@ public class GeneratePaletteController {
 
     /**
      * Executes the Generate Colour Palette Use Case. Called when the user clicks Generate.
+     *
      * @param baseColour the base colour as a hex code, e.g. "#FFFFFF"
      * @param schemeType the scheme mode, e.g. "analogic"
      */

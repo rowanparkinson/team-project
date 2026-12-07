@@ -4,8 +4,8 @@ import use_case.save_palette.SavePaletteOutputBoundary;
 import use_case.save_palette.SavePaletteOutputData;
 
 /**
- * The Presenter for the Save Colour Palette Use Case. Puts the saved colours in the sidebar swatches
- * and closes the Create Colour Palette window.
+ * The Presenter for the Save Colour Palette Use Case. Puts the saved colours
+ * in the sidebar swatches and closes the Create Colour Palette window.
  */
 public class SavePalettePresenter implements SavePaletteOutputBoundary {
 

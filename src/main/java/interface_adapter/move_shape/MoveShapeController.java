@@ -3,6 +3,9 @@ package interface_adapter.move_shape;
 import use_case.move_shape.MoveShapeInputBoundary;
 import use_case.move_shape.MoveShapeInputData;
 
+/**
+ * Controller for moving shapes on a canvas.
+ */
 public class MoveShapeController {
     private final MoveShapeInputBoundary moveShapeUseCaseInteractor;
 
@@ -12,6 +15,7 @@ public class MoveShapeController {
 
     /**
      * Moves a shape to a new position on the canvas.
+     *
      * @param layerId the id of the shape's layer
      * @param newX the new x position of the shape's top-left corner
      * @param newY the new y position of the shape's top-left corner

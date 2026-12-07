@@ -15,8 +15,6 @@ import java.util.List;
 public class CanvasState {
 
     private String saveMessage = "";
-    public String getSaveMessage() { return saveMessage; }
-    public void setSaveMessage(String message) { saveMessage = message; }
     private String projectId;
     private String projectTitle;
     private String publishName;
@@ -37,26 +35,26 @@ public class CanvasState {
 
     private List<DrawnLayer> layers = new ArrayList<>();
 
-    public Canvas getCanvas() {
-        return canvas;
-    }
-    public void setCanvas(Canvas canvas) {
-        this.canvas = canvas;
-    }
+    public String getSaveMessage() { return saveMessage; }
 
-    public String getProjectId() {
-        return projectId;
-    }
-    public void setProjectId(String id) {
-        this.projectId = id;
-    }
+    public void setSaveMessage(String message) { saveMessage = message; }
+
+    public Canvas getCanvas() { return canvas; }
+
+    public void setCanvas(Canvas canvas) { this.canvas = canvas; }
+
+    public String getProjectId() { return projectId; }
+
+    public void setProjectId(String id) { this.projectId = id;}
 
     public String getTitle() {return projectTitle;}
+
     public void setTitle(String title) {this.projectTitle = title;}
 
     public String getPublishName() {
         return publishName;
     }
+
     public void setPublishName(String name) {
         this.publishName = name;
     }
@@ -64,6 +62,7 @@ public class CanvasState {
     public String getPublishMessage() {
         return publishMessage;
     }
+
     public void setPublishMessage(String message) {
         this.publishMessage = message;
     }
@@ -71,6 +70,7 @@ public class CanvasState {
     public String getUserId() {
         return userId;
     }
+
     public void setUserId(String userId) {
         this.userId = userId;
     }
@@ -78,37 +78,47 @@ public class CanvasState {
     public String getDisplayName() {
         return displayName;
     }
+
     public void setDisplayName(String displayName) {
         this.displayName = displayName;
     }
 
     public int getCanvasWidth() {return canvasWidth;}
+
     public void setCanvasWidth(int width) {this.canvasWidth = width;}
 
     public int getCanvasHeight() {return canvasHeight;}
+
     public void setCanvasHeight(int height) {this.canvasHeight = height;}
 
     public Color getCanvasColour() {return canvasColour;}
+
     public void setCanvasColour(Color colour) {this.canvasColour = colour;}
 
     public String getErrorMessage() {return errorMessage;}
+
     public void setErrorMessage(String errorMessage) {this.errorMessage = errorMessage;}
 
     public String getExportMessage() {return exportMessage;}
+
     public void setExportMessage(String exportMessage) {this.exportMessage = exportMessage;}
 
     public List<String> getLayerNames() {return Collections.unmodifiableList(layerNames);}
+
     public void setLayerNames(List<String> layerNames) {this.layerNames = new ArrayList<>(layerNames);}
 
     public String getSelectedLayerName() {return selectedLayerName;}
+
     public void setSelectedLayerName(String selectedLayerName) {this.selectedLayerName = selectedLayerName;}
 
     public List<DrawnLayer> getLayers() {return Collections.unmodifiableList(layers);}
+
     public void setLayers(List<DrawnLayer> layers) {this.layers = new ArrayList<>(layers);}
 
     public boolean getCanUndo() {
         return canUndo;
     }
+
     public void setCanUndo(boolean canUndo) {
         this.canUndo = canUndo;
     }
@@ -116,10 +126,14 @@ public class CanvasState {
     public boolean getCanRedo() {
         return canRedo;
     }
+
     public void setCanRedo(boolean canRedo) {
         this.canRedo = canRedo;
     }
 
+    /**
+     * Adds a stroke to the specified DrawnLayer, creating the layer if necessary.
+     */
     public void addDrawnStroke(String layerId, String strokeId, String colour, double width,
                                List<Point2D.Double> points) {
         DrawnDrawing drawing = (DrawnDrawing) findLayer(layerId);
@@ -134,7 +148,9 @@ public class CanvasState {
         ));
     }
 
-    // Replaces the points of the stroke with the given id (used after a stroke is moved)
+    /**
+     * Updates the points of an existing stroke to reflect its new position.
+     */
     public void moveDrawnStroke(String strokeId, List<Point2D.Double> newPoints) {
         for (DrawnLayer layer : layers) {
             if (layer instanceof DrawnDrawing) {
@@ -152,11 +168,17 @@ public class CanvasState {
         }
     }
 
+    /**
+     * Adds a DrawnShape to the canvas state's layers.
+     */
     public void addDrawnShape(String layerId, String shapeType, String colour, double width,
                               double size, double x, double y, boolean visible) {
         layers.add(new CanvasState.DrawnShape(layerId, shapeType, colour, width, size, x, y, visible));
     }
 
+    /**
+     * Updates the position of the DrawnShape.
+     */
     public void moveDrawnShape(String layerId, double x, double y) {
         for (DrawnLayer layer : layers) {
             if (layer.getLayerId().equals(layerId)) {
@@ -167,10 +189,16 @@ public class CanvasState {
         }
     }
 
+    /**
+     * Adds a DrawnImage to the canvas state's layers.
+     */
     public void addDrawnImage(String imageId, BufferedImage image, int x, int y, boolean visible) {
         layers.add(new DrawnImage(imageId, image, x, y, visible));
     }
 
+    /**
+     * Updates the position of the DrawnImage.
+     */
     public void moveDrawnImage(String imageId, int x, int y) {
         for (DrawnLayer layer : layers) {
             if (layer.getLayerId().equals(imageId)) {
@@ -180,6 +208,9 @@ public class CanvasState {
         }
     }
 
+    /**
+     * Replaces the image with its scaled version.
+     */
     public void scaleDrawnImage(String imageId, BufferedImage scaledImage) {
         for (DrawnLayer layer : layers) {
             if (layer.getLayerId().equals(imageId)) {
@@ -189,6 +220,9 @@ public class CanvasState {
         }
     }
 
+    /**
+     * Finds a DrawnLayer by its ID.
+     */
     public DrawnLayer findLayer(String layerId) {
         for (DrawnLayer layer : layers) {
             if (layer.getLayerId().equals(layerId)) {
@@ -199,7 +233,7 @@ public class CanvasState {
     }
 
     /**
-     * The display data for one stroke
+     * Stores the display data for one stroke.
      */
     public static class DrawnStroke {
         private final String layerId;
@@ -208,6 +242,15 @@ public class CanvasState {
         private final double width;
         private final List<Point2D.Double> points;
 
+        /**
+         * Creates a drawn stroke with the specified properties.
+         *
+         * @param layerId the ID of the associated drawing layer
+         * @param strokeId the unique stroke ID
+         * @param colour the stroke colour
+         * @param width the stroke width
+         * @param points the points defining the stroke
+         */
         public DrawnStroke(String layerId, String strokeId, String colour, double width,
                            List<Point2D.Double> points) {
             this.layerId = layerId;
@@ -233,7 +276,14 @@ public class CanvasState {
             return Collections.unmodifiableList(points);
         }
 
-        // Whether (x, y) is on this stroke's line
+        /**
+         * Checks whether a point is sufficiently close to the stroke
+         * to be considered a selection.
+         *
+         * @param x the horizontal coordinate
+         * @param y the vertical coordinate
+         * @return true if the point is near the stroke, false otherwise
+         */
         public boolean isNear(double x, double y) {
             final double reach = width / 2 + 5;
             if (points.size() == 1) {
@@ -251,7 +301,7 @@ public class CanvasState {
     }
 
     /**
-     * The display data for drawing layer
+     * Stores the display data for one drawing.
      */
     public static class DrawnDrawing implements DrawnLayer {
         private final String layerId;
@@ -259,6 +309,13 @@ public class CanvasState {
         private final List<DrawnStroke> drawing;
         private final double transparency;
 
+        /**
+         * Creates a drawing layer with default full opacity.
+         *
+         * @param layerId the unique layer ID
+         * @param visible whether the layer is visible
+         * @param drawing the strokes contained in the drawing
+         */
         public DrawnDrawing(String layerId, boolean visible, List<DrawnStroke> drawing) {
             this(layerId, visible, drawing, 1.0);
         }
@@ -280,7 +337,6 @@ public class CanvasState {
             return visible;
         }
 
-        @Override
         public double getTransparency() { return transparency; }
 
         public List<DrawnStroke> getStrokes() {
@@ -289,7 +345,7 @@ public class CanvasState {
     }
 
     /**
-     * The display data for image layer
+     * Stores the display data for one image.
      */
     public static class DrawnImage implements DrawnLayer {
         private final String layerId;
@@ -298,6 +354,15 @@ public class CanvasState {
         private int y;
         private final boolean visible;
 
+        /**
+         * Creates an image layer with the specified properties.
+         *
+         * @param layerId the unique layer ID
+         * @param image the image to display
+         * @param x the horizontal position
+         * @param y the vertical position
+         * @param visible whether the image is visible
+         */
         public DrawnImage(String layerId, BufferedImage image, int x, int y, boolean visible) {
             this.layerId = layerId;
             this.image = image;
@@ -307,11 +372,15 @@ public class CanvasState {
         }
 
         public BufferedImage getImage() {return image;}
+
         public void setScaledImage(BufferedImage scaledImage) {
             this.image = scaledImage;
         }
+
         public int getX() {return x;}
+
         public int getY() {return y;}
+
         public void setPosition(int x, int y) {
             this.x = x;
             this.y = y;
@@ -327,7 +396,7 @@ public class CanvasState {
     }
 
     /**
-     * The display data for shape layer
+     * Stores the display data for one shape.
      */
     public static class DrawnShape implements DrawnLayer {
         private final String layerId;
@@ -340,6 +409,18 @@ public class CanvasState {
         private double y;
         private final boolean visible;
 
+        /**
+         * Creates a shape layer with default full opacity.
+         *
+         * @param layerId the unique layer ID
+         * @param shapeType the type of shape
+         * @param colour the shape colour
+         * @param width the outline width
+         * @param size the shape size
+         * @param x the horizontal position
+         * @param y the vertical position
+         * @param visible whether the shape is visible
+         */
         public DrawnShape(String layerId, String shapeType, String colour, double width,
                           double size, double x, double y, boolean visible) {
             this.layerId = layerId;
@@ -368,9 +449,6 @@ public class CanvasState {
             this.transparency = transparency;
         }
 
-        @Override
-        public double getTransparency() { return transparency; }
-
         public String getShapeType() {
             return shapeType;
         }
@@ -390,6 +468,7 @@ public class CanvasState {
         public double getX() {
             return x;
         }
+
         public void setX(double x) {
             this.x = x;
         }
@@ -397,6 +476,7 @@ public class CanvasState {
         public double getY() {
             return y;
         }
+
         public void setY(double y) {
             this.y = y;
         }

@@ -1,6 +1,9 @@
 package interface_adapter.browse_community;
 
-import use_case.browse_community.*;
+import use_case.browse_community.BrowseCommunityCommentOutputData;
+import use_case.browse_community.BrowseCommunityLikeOutputData;
+import use_case.browse_community.BrowseCommunityLoadOutputData;
+import use_case.browse_community.BrowseCommunityOutputBoundary;
 
 /**
  * The Presenter for the Browse Community Use Case.

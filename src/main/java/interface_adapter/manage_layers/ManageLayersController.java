@@ -4,6 +4,9 @@ import use_case.manage_layers.LayerInputData;
 import use_case.manage_layers.ManageLayersInputBoundary;
 import use_case.manage_layers.ReorderLayersInputData;
 
+/**
+ * Controller for managing layers in a Project. Includes reodering, toggling visibility, and deleting.
+ */
 public class ManageLayersController {
     private final ManageLayersInputBoundary interactor;
 
