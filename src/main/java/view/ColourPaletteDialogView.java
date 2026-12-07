@@ -5,22 +5,23 @@ import interface_adapter.colour_palette.ColourPaletteViewModel;
 import interface_adapter.colour_palette.ColourPaletteViewModelListener;
 import interface_adapter.colour_palette.GeneratePaletteController;
 import interface_adapter.colour_palette.SavePaletteController;
-
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
 /**
  * The dialog for building a colour palette: pick a base colour and a scheme, generate colours with
  * The Color API, preview them as swatches, then save the palette to the open project.
- * The base colour can be typed, chosen in the colour picker, or picked from the canvas with the eyedropper.
+ * The base colour can be typed, chosen in the colour picker, or picked from the
+ * canvas with the eyedropper.
  */
-public class ColourPaletteDialogView extends JDialog implements ActionListener, ColourPaletteViewModelListener {
+public class ColourPaletteDialogView extends JDialog implements ActionListener,
+        ColourPaletteViewModelListener {
 
     /** Dropdown labels are mapped to the scheme modes The Color API expects. */
     private static final Map<String, String> SCHEMES = new LinkedHashMap<>();
@@ -45,7 +46,8 @@ public class ColourPaletteDialogView extends JDialog implements ActionListener, 
     private final ColourSwatchButton baseColourButton = new ColourSwatchButton(30);
     private final JButton eyedropperButton = new JButton(new EyedropperIcon());
     private final JTextField hexField = new JTextField(8);
-    private final JComboBox<String> schemeBox = new JComboBox<>(SCHEMES.keySet().toArray(new String[0]));
+    private final JComboBox<String> schemeBox =
+            new JComboBox<>(SCHEMES.keySet().toArray(new String[0]));
     private final JButton generateButton = new JButton("Generate");
 
     // Preview of the generated colours
@@ -55,6 +57,9 @@ public class ColourPaletteDialogView extends JDialog implements ActionListener, 
     private final JButton cancelButton = new JButton("Cancel");
     private final JButton saveButton = new JButton("Save Palette");
 
+    /**
+     * Creates a dialog for generating and saving colour palettes.
+     */
     public ColourPaletteDialogView(Window owner, ColourPaletteViewModel colourPaletteViewModel,
                                    GeneratePaletteController generatePaletteController,
                                    SavePaletteController savePaletteController,
@@ -165,8 +170,7 @@ public class ColourPaletteDialogView extends JDialog implements ActionListener, 
                 hexField.setText(ColourPickerDialog.toHex(chosen));
                 updateBaseColourButton();
             }
-        }
-        else if (source == eyedropperButton) {
+        } else if (source == eyedropperButton) {
             setVisible(false);
             canvasPanel.pickColourOnce(picked -> {
                 if (picked != null) {
@@ -176,22 +180,18 @@ public class ColourPaletteDialogView extends JDialog implements ActionListener, 
                 setVisible(true);
                 toFront();
             });
-        }
-        else if (source == hexField) {
+        } else if (source == hexField) {
             updateBaseColourButton();
-        }
-        else if (source == generateButton) {
+        } else if (source == generateButton) {
             updateBaseColourButton();
             setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             generatePaletteController.execute(hexField.getText().trim(), selectedScheme());
             setCursor(Cursor.getDefaultCursor());
-        }
-        else if (source == saveButton) {
+        } else if (source == saveButton) {
             final ColourPaletteState state = colourPaletteViewModel.getState();
             savePaletteController.execute(state.getBaseColour(), state.getSchemeType(),
                     state.getPreviewColours());
-        }
-        else if (source == cancelButton) {
+        } else if (source == cancelButton) {
             close();
         }
     }
@@ -200,7 +200,8 @@ public class ColourPaletteDialogView extends JDialog implements ActionListener, 
     public void stateChanged() {
         final ColourPaletteState state = colourPaletteViewModel.getState();
         if (state.getError() != null) {
-            JOptionPane.showMessageDialog(this, state.getError(), "Colour palette", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, state.getError(),
+                    "Colour palette", JOptionPane.WARNING_MESSAGE);
             state.setError(null);
             return;
         }
@@ -247,7 +248,7 @@ public class ColourPaletteDialogView extends JDialog implements ActionListener, 
     }
 
     /**
-     * @return the colour typed in the hex box, or white if it isn't a valid hex code yet
+     * Returns the colour typed in the hex box, or white if it isn't a valid hex code.
      */
     private Color currentBaseColour() {
         final String text = hexField.getText().trim();

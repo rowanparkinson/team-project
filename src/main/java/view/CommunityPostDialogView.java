@@ -5,9 +5,6 @@ import entity.User;
 import interface_adapter.browse_community.BrowseCommunityController;
 import interface_adapter.browse_community.CommunityState;
 import interface_adapter.browse_community.CommunityViewModel;
-
-import javax.imageio.ImageIO;
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -16,7 +13,13 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import javax.imageio.ImageIO;
+import javax.swing.*;
 
+/**
+ * Dialog for displaying a community post, including its description,
+ * likes, and comments, and allowing users to interact with the post.
+ */
 public class CommunityPostDialogView extends JDialog implements ActionListener {
 
     private final CommunityPost post;
@@ -75,7 +78,6 @@ public class CommunityPostDialogView extends JDialog implements ActionListener {
     }
 
     private JPanel createLeftPanel() {
-        JPanel leftPanel = new JPanel(new BorderLayout(0, 10));
 
         ImageIcon previewIcon = loadScaledThumbnail(post.getProjectFilePath(), 300, 260);
         JLabel imageBox = (previewIcon != null)
@@ -84,8 +86,6 @@ public class CommunityPostDialogView extends JDialog implements ActionListener {
         imageBox.setOpaque(true);
         imageBox.setBackground(Color.LIGHT_GRAY);
         imageBox.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-
-        JPanel infoPanel = new JPanel(new BorderLayout(10, 0));
 
         JPanel textPanel = new JPanel();
         textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
@@ -107,27 +107,27 @@ public class CommunityPostDialogView extends JDialog implements ActionListener {
         likeButton.setFont(likeButton.getFont().deriveFont(Font.BOLD, 18f));
         likeButton.setPreferredSize(new Dimension(90, 0));
 
+        JPanel infoPanel = new JPanel(new BorderLayout(10, 0));
         infoPanel.add(textPanel, BorderLayout.WEST);
         infoPanel.add(likeButton, BorderLayout.EAST);
 
+        JPanel leftPanel = new JPanel(new BorderLayout(0, 10));
         leftPanel.add(imageBox, BorderLayout.CENTER);
         leftPanel.add(infoPanel, BorderLayout.SOUTH);
         return leftPanel;
     }
 
     private JPanel createRightPanel() {
-        JPanel rightPanel = new JPanel(new BorderLayout(0, 8));
-
         JLabel commentsLabel = new JLabel("Comments");
         commentsLabel.setFont(commentsLabel.getFont().deriveFont(Font.BOLD, 16f));
 
         commentsPanel.setLayout(new BoxLayout(commentsPanel, BoxLayout.Y_AXIS));
-        JScrollPane commentsScrollPane = new JScrollPane(commentsPanel);
-
         JPanel addCommentPanel = new JPanel(new BorderLayout(5, 0));
         addCommentPanel.add(commentField, BorderLayout.CENTER);
         addCommentPanel.add(submitButton, BorderLayout.EAST);
 
+        JScrollPane commentsScrollPane = new JScrollPane(commentsPanel);
+        JPanel rightPanel = new JPanel(new BorderLayout(0, 8));
         rightPanel.add(commentsLabel, BorderLayout.NORTH);
         rightPanel.add(commentsScrollPane, BorderLayout.CENTER);
         rightPanel.add(addCommentPanel, BorderLayout.SOUTH);
@@ -175,7 +175,8 @@ public class CommunityPostDialogView extends JDialog implements ActionListener {
         }
         User currentUser = communityViewModel.getState().getUser();
         if (currentUser == null) {
-            JOptionPane.showMessageDialog(this, "Not logged in!", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Not logged in!",
+                    "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         browseCommunityController.execute(post.getProjectId());
@@ -191,7 +192,8 @@ public class CommunityPostDialogView extends JDialog implements ActionListener {
         }
         User currentUser = communityViewModel.getState().getUser();
         if (currentUser == null) {
-            JOptionPane.showMessageDialog(this, "Not logged in!", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Not logged in!",
+                    "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         browseCommunityController.execute(post.getProjectId(), commentText);
@@ -202,14 +204,16 @@ public class CommunityPostDialogView extends JDialog implements ActionListener {
         List<String> likes = communityState.getLikes();
         int count = (likes != null) ? likes.size() : 0;
         User currentUser = communityState.getUser();
-        boolean isLiked = currentUser != null && likes != null && likes.contains(currentUser.getUserId());
+        boolean isLiked = currentUser != null && likes != null
+                && likes.contains(currentUser.getUserId());
         likeButton.setText((isLiked ? "♥ " : "♡ ") + count);
 
         commentsPanel.removeAll();
         List<String> comments = communityState.getComments();
         if (comments != null) {
             for (String comment : comments) {
-                JLabel commentLabel = new JLabel("<html><body style='width: 220px'>" + comment + "</body></html>");
+                JLabel commentLabel = new JLabel("<html><body style='width: 220px'>"
+                        + comment + "</body></html>");
                 commentLabel.setBorder(BorderFactory.createEmptyBorder(6, 4, 6, 4));
                 commentsPanel.add(commentLabel);
                 commentsPanel.add(new JSeparator());
@@ -237,7 +241,8 @@ public class CommunityPostDialogView extends JDialog implements ActionListener {
             if (img == null) {
                 return null;
             }
-            java.awt.Image scaled = img.getScaledInstance(width, height, java.awt.Image.SCALE_SMOOTH);
+            java.awt.Image scaled = img.getScaledInstance(width, height,
+                    java.awt.Image.SCALE_SMOOTH);
             return new ImageIcon(scaled);
         } catch (IOException e) {
             return null;

@@ -1,32 +1,28 @@
 package view;
 
+import data_access.FileUserDataAccessObject;
+import data_access.Pbkdf2PasswordHasher;
+import entity.User;
+import interface_adapter.ViewManagerModel;
+import interface_adapter.home.HomeViewModel;
+import interface_adapter.login.LoginController;
+import interface_adapter.login.LoginPresenter;
+import interface_adapter.login.LoginViewModel;
+import interface_adapter.logout.LogoutController;
+import interface_adapter.logout.LogoutPresenter;
+import interface_adapter.signup.SignupController;
+import interface_adapter.signup.SignupPresenter;
+import interface_adapter.signup.SignupViewModel;
 import java.awt.BorderLayout;
-
+import java.nio.file.Path;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-
-import data_access.InMemoryUserDataAccessObject;
-import data_access.InMemoryUserSession;
-import data_access.Pbkdf2PasswordHasher;
-import entity.User;
-import interface_adapter.home.HomeViewModel;
-import interface_adapter.ViewManagerModel;
-import interface_adapter.login.LoginController;
-import interface_adapter.login.LoginPresenter;
-import interface_adapter.login.LoginViewModel;
-import interface_adapter.logout.LogoutController;
-import interface_adapter.logout.LogoutPresenter;
 import use_case.login.LoginInteractor;
 import use_case.logout.LogoutInteractor;
-import java.nio.file.Path;
-import data_access.FileUserDataAccessObject;
-import interface_adapter.signup.SignupController;
-import interface_adapter.signup.SignupPresenter;
-import interface_adapter.signup.SignupViewModel;
 import use_case.signup.SignupInteractor;
 
 /**
@@ -70,8 +66,7 @@ public class AuthenticationPreview {
 
         LogoutInteractor logoutInteractor =
                 new LogoutInteractor(users, logoutPresenter);
-        LogoutController logoutController =
-                new LogoutController(logoutInteractor);
+        LogoutController logoutController = new LogoutController(logoutInteractor);
 
         LoginView loginView =
                 new LoginView(loginViewModel, loginController);
@@ -92,19 +87,10 @@ public class AuthenticationPreview {
         SignupController signupController =
                 new SignupController(signupInteractor);
 
-        SignupView signupView = new SignupView(
-                signupViewModel,
-                signupController,
-                viewManagerModel
-        );
+        SignupView signupView = new SignupView(signupViewModel, signupController, viewManagerModel);
 
-        loginView.setSignupAction(() -> {
-            signupViewModel.getState().setErrorMessage("");
-            signupViewModel.notifyStateChanged();
-            viewManagerModel.setState(SignupViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
-
+        loginView.setSignupAction(() -> {signupViewModel.getState().setErrorMessage("");signupViewModel.notifyStateChanged();
+            viewManagerModel.setState(SignupViewModel.VIEW_NAME);viewManagerModel.notifyViewChanged();});
 
         // A temporary home page for testing, not the team's HomeView.
         JPanel homePanel = new JPanel(new BorderLayout(10, 10));

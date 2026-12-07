@@ -7,9 +7,6 @@ import interface_adapter.browse_community.CommunityState;
 import interface_adapter.browse_community.CommunityViewModel;
 import interface_adapter.browse_community.CommunityViewModelListener;
 import interface_adapter.home.HomeViewModel;
-
-import javax.imageio.ImageIO;
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -20,7 +17,13 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import javax.imageio.ImageIO;
+import javax.swing.*;
 
+/**
+ * Main community view that displays community posts and handles
+ * user interactions with posts and community navigation.
+ */
 public class CommunityView extends JPanel implements ActionListener, CommunityViewModelListener {
 
     private final CommunityViewModel communityViewModel;

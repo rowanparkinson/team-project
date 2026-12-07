@@ -1,21 +1,19 @@
 package view;
 
+import interface_adapter.login.LoginController;
+import interface_adapter.login.LoginState;
+import interface_adapter.login.LoginViewModel;
+import interface_adapter.login.LoginViewModelListener;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.util.Arrays;
 import java.util.Objects;
-
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-import javax.swing.BorderFactory;
-
-import interface_adapter.login.LoginController;
-import interface_adapter.login.LoginState;
-import interface_adapter.login.LoginViewModel;
-import interface_adapter.login.LoginViewModelListener;
 
 /**
  * Displays the login form.
@@ -88,8 +86,7 @@ public class LoginView extends JPanel
 
         try {
             controller.execute(email, new String(password));
-        }
-        finally {
+        } finally {
             Arrays.fill(password, '\0');
         }
     }

@@ -1,19 +1,17 @@
 package view;
 
+import interface_adapter.ViewManagerModel;
+import interface_adapter.login.LoginViewModel;
+import interface_adapter.signup.SignupController;
+import interface_adapter.signup.SignupViewModel;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.util.Arrays;
-
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-
-import interface_adapter.ViewManagerModel;
-import interface_adapter.login.LoginViewModel;
-import interface_adapter.signup.SignupController;
-import interface_adapter.signup.SignupViewModel;
 
 /**
  * Displays the registration form.
@@ -84,8 +82,7 @@ public class SignupView extends JPanel {
                         emailField.getText(),
                         new String(password),
                         new String(confirmation));
-            }
-            finally {
+            } finally {
                 Arrays.fill(password, '\0');
                 Arrays.fill(confirmation, '\0');
             }

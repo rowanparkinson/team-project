@@ -1,14 +1,12 @@
 package view;
 
+import interface_adapter.ViewManagerModel;
+import interface_adapter.ViewManagerModelListener;
 import java.awt.CardLayout;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-
 import javax.swing.JPanel;
-
-import interface_adapter.ViewManagerModel;
-import interface_adapter.ViewManagerModelListener;
 
 /**
  * Switches between authentication and home pages.
