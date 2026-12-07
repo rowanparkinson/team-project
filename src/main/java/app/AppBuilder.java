@@ -188,7 +188,7 @@ public class AppBuilder {
         return this;
     }
 
-    /** Adds the signup use case to the application. */
+    /** Adds the signup use case and view to the application. */
     public AppBuilder addSignupViewAndUseCase() {
         SignupOutputBoundary presenter = new SignupPresenter(
                 signupViewModel, loginViewModel, viewManagerModel
@@ -509,7 +509,7 @@ public class AppBuilder {
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
 
-        JFrame application = new JFrame("Collagen / CollageLab");
+        JFrame application = new JFrame("Ctrl Collage");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         application.setContentPane(viewManager);
         application.setPreferredSize(new Dimension(1200, 800));

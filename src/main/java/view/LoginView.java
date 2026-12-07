@@ -4,8 +4,8 @@ import interface_adapter.login.LoginController;
 import interface_adapter.login.LoginState;
 import interface_adapter.login.LoginViewModel;
 import interface_adapter.login.LoginViewModelListener;
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
+
+import java.awt.*;
 import java.util.Arrays;
 import java.util.Objects;
 import javax.swing.BorderFactory;
@@ -38,25 +38,62 @@ public class LoginView extends JPanel
         this.controller = Objects.requireNonNull(controller);
 
         setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        JLabel titleLabel = new JLabel("Log In");
-        add(titleLabel, BorderLayout.NORTH);
+        // Welcome banner
+        JPanel banner = new JPanel(new GridBagLayout());
+        banner.setBackground(new Color(225, 215, 240));
+        banner.setPreferredSize(new Dimension(0, 90));
 
-        JPanel formPanel = new JPanel(new GridLayout(2, 2, 10, 10));
-        formPanel.add(new JLabel("Email:"));
-        formPanel.add(emailField);
-        formPanel.add(new JLabel("Password:"));
-        formPanel.add(passwordField);
+        JLabel welcomeLabel = new JLabel("Welcome to Ctrl Collage!");
+        welcomeLabel.setFont(welcomeLabel.getFont().deriveFont(26f));
+
+        banner.add(welcomeLabel);
+
+        add(banner, BorderLayout.NORTH);
+
+        // Login form
+        JPanel formPanel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+
+        gbc.insets = new Insets(12, 10, 12, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Email
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 0;
+        formPanel.add(new JLabel("Email:"), gbc);
+
+        gbc.gridx = 1;
+        gbc.weightx = 1;
+        emailField.setPreferredSize(new Dimension(300, 35));
+        formPanel.add(emailField, gbc);
+
+        // Password
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.weightx = 0;
+        formPanel.add(new JLabel("Password:"), gbc);
+
+        gbc.gridx = 1;
+        gbc.weightx = 1;
+        passwordField.setPreferredSize(new Dimension(300, 35));
+        formPanel.add(passwordField, gbc);
+
         add(formPanel, BorderLayout.CENTER);
 
-        JPanel bottomPanel = new JPanel(new BorderLayout(10, 10));
-        bottomPanel.add(errorLabel, BorderLayout.CENTER);
+        // Buttons and error message
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(loginButton);
         buttonPanel.add(signupButton);
+
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.add(errorLabel, BorderLayout.NORTH);
         bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
+
         add(bottomPanel, BorderLayout.SOUTH);
+
 
         loginButton.addActionListener(event -> submitLogin());
         passwordField.addActionListener(event -> submitLogin());
