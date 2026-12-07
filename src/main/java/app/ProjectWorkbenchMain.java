@@ -76,7 +76,7 @@ public class ProjectWorkbenchMain {
         CanvasView canvas = new CanvasView(canvasModel, drawModel, shapeModel, paletteModel, searchModel, views);
         JFrame frame = new JFrame("Collage App — Project Workspace");
 
-        OpenProjectPresenter openPresenter = new OpenProjectPresenter(homeModel, canvasModel, drawModel, views) {
+        OpenProjectPresenter openPresenter = new OpenProjectPresenter(homeModel, canvasModel, drawModel, paletteModel, views) {
             @Override public void prepareSuccessView(OpenProjectOutputData data) {
                 history.clear();
                 super.prepareSuccessView(data);
