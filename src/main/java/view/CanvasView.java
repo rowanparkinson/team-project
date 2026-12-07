@@ -170,7 +170,8 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         JPanel wrapper = new JPanel(new GridBagLayout());
         wrapper.add(canvasPanel);
 
-        add(wrapper, BorderLayout.CENTER);
+        JScrollPane canvasScrollPane = new JScrollPane(wrapper);
+        add(canvasScrollPane, BorderLayout.CENTER);
     }
 
     private void createTopPanel() {
@@ -186,6 +187,7 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         final CanvasState currentState = canvasViewModel.getState();
         titleLabel.setText(currentState.getTitle());
         titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, 24f));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(0, 45, 0, 0));
 
         topPanel.add(leftPanel, BorderLayout.WEST);
         topPanel.add(titleLabel, BorderLayout.CENTER);
@@ -321,7 +323,15 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
         if (source == homeButton) {
-            if (viewManagerModel != null) {
+            int choice = JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to exit the canvas?",
+                    "Exit Canvas",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.QUESTION_MESSAGE
+            );
+
+            if (choice == JOptionPane.YES_OPTION && viewManagerModel != null) {
                 viewManagerModel.setState(HomeViewModel.VIEW_NAME);
                 viewManagerModel.notifyViewChanged();
             }
