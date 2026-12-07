@@ -514,6 +514,8 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
      * Fills the sidebar swatches with the saved palette colours.
      */
     private void updatePaletteSwatches() {
+        System.out.println("Saved palette colours: "
+                + colourPaletteViewModel.getState().getSavedColours());
         final List<String> colours = colourPaletteViewModel.getState().getSavedColours();
         final String drawingColour = freeDrawViewModel.getState().getCurrentColour();
         for (int i = 0; i < paletteButtons.size(); i++) {

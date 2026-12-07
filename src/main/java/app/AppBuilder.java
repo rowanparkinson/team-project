@@ -212,7 +212,8 @@ public class AppBuilder {
     /** Adds the open project view to the application. */
     public AppBuilder addOpenProjectView() {
         openProjectPresenter = new OpenProjectPresenter(
-                homeViewModel, canvasViewModel, freeDrawViewModel, viewManagerModel);
+                homeViewModel, canvasViewModel, freeDrawViewModel,
+                colourPaletteViewModel, viewManagerModel);
         OpenProjectInputBoundary interactor = new OpenProjectInteractor(
                 savedProjectsDAO, openProjectPresenter, userDAO);
         openProjectController = new OpenProjectController(interactor);

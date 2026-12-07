@@ -23,6 +23,7 @@ public class OpenProjectOutputData {
     public final int height;
     public final String backgroundColour;
     public final List<LayerData> layers;
+    public final List<String> savedColours;
 
     public OpenProjectOutputData(Project project) {
         projectId = project.getId();
@@ -36,6 +37,9 @@ public class OpenProjectOutputData {
             result.add(new LayerData(layer));
         }
         layers = Collections.unmodifiableList(result);
+        savedColours = Collections.unmodifiableList(
+                new ArrayList<>(project.getPalette().getColours())
+        );
     }
 
     /**

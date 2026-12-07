@@ -3,6 +3,8 @@ package interface_adapter.open_project;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.canvas.CanvasState;
 import interface_adapter.canvas.CanvasViewModel;
+import interface_adapter.colour_palette.ColourPaletteState;
+import interface_adapter.colour_palette.ColourPaletteViewModel;
 import interface_adapter.free_draw.FreeDrawState;
 import interface_adapter.free_draw.FreeDrawViewModel;
 import interface_adapter.home.HomeViewModel;
@@ -27,13 +29,16 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
     private final HomeViewModel home;
     private final CanvasViewModel canvas;
     private final FreeDrawViewModel drawing;
+    private final ColourPaletteViewModel colourPalette;
     private final ViewManagerModel views;
 
     public OpenProjectPresenter(HomeViewModel home, CanvasViewModel canvas,
-            FreeDrawViewModel drawing, ViewManagerModel views) {
+            FreeDrawViewModel drawing, ColourPaletteViewModel colourPalette,
+                                ViewManagerModel views) {
         this.home = home;
         this.canvas = canvas;
         this.drawing = drawing;
+        this.colourPalette = colourPalette;
         this.views = views;
     }
 
@@ -103,6 +108,9 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
         freeState.setLayerNames(names);
         freeState.setActiveLayerId(keepActive ? active : null);
         freeState.setError(null);
+        ColourPaletteState paletteState = colourPalette.getState();
+        paletteState.setSavedColours(data.savedColours);
+        colourPalette.notifyStateChanged();
         drawing.notifyStateChanged();
         canvas.notifyStateChanged();
     }
