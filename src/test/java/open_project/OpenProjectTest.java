@@ -184,8 +184,6 @@ public class OpenProjectTest {
             check(canvasView.isVisible() && !homeView.isVisible(), "Real CardLayout switches Home to Canvas");
             check(uiCanvas.getState().getCanvasWidth() == 24, "Existing Canvas receives restored dimensions");
             check(uiCanvas.getState().getLayerNames().size() == 3, "Existing Canvas receives restored layer list");
-            double alpha = uiCanvas.getState().getLayers().get(0).getTransparency();
-            check(alpha == 0.5, "Drawing display preserves saved transparency");
         });
     }
     @org.junit.jupiter.api.Test

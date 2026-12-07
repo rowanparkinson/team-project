@@ -2,9 +2,8 @@ package use_case.publish_project;
 
 import entity.Project;
 import entity.User;
-import use_case.authentication.UserSession;
-
 import java.io.IOException;
+import use_case.authentication.UserSession;
 
 /**
  * The Publishing Project Interactor.
@@ -16,8 +15,10 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
     private final UserSession userSession;
 
     public PublishProjectInteractor(LocalDataAccessInterface localDataAccessInterface,
-                                    PublishProjectDataAccessInterface publishProjectDataAccessInterface,
-                                    PublishProjectOutputBoundary publishProjectOutputBoundary, UserSession userSession) {
+                                    PublishProjectDataAccessInterface
+                                            publishProjectDataAccessInterface,
+                                    PublishProjectOutputBoundary publishProjectOutputBoundary,
+                                    UserSession userSession) {
         this.projectDataAccess = localDataAccessInterface;
         this.communityDataAccessObject = publishProjectDataAccessInterface;
         this.publishProjectPresenter = publishProjectOutputBoundary;
@@ -52,11 +53,13 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
                     projectDataAccess.markSaved(project.getId());
                 } catch (IOException e) {
                     publishProjectPresenter.prepareFailView(
-                            "Published to community, but failed to save locally: " + e.getMessage());
+                            "Published to community, but failed to save locally: "
+                                    + e.getMessage());
                     return;
                 }
 
-                final PublishProjectOutputData outputData = new PublishProjectOutputData(inputData.getName());
+                final PublishProjectOutputData outputData =
+                        new PublishProjectOutputData(inputData.getName());
                 publishProjectPresenter.prepareSuccessView(outputData);
             }
         }

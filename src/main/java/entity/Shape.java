@@ -1,5 +1,8 @@
 package entity;
 
+/**
+ * A shape layer containing shape type and properties (width, size, colour).
+ */
 public class Shape extends Layer {
     private final ShapeType type;
     private final String colour;
@@ -58,7 +61,7 @@ public class Shape extends Layer {
         return size;
     }
 
-    // Moves the shape so its centre is at (centreX, centreY).
+    /** Moves the shape so its centre is at (centreX, centreY). */
     public void centreAt(double centreX, double centreY) {
         setPosition((int) Math.round(centreX - size / 2), (int) Math.round(centreY - size / 2));
     }
