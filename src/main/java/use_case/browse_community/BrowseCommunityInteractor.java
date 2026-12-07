@@ -33,8 +33,7 @@ public class BrowseCommunityInteractor implements BrowseCommunityInputBoundary {
         User user = userSession.getCurrentUser();
         if (inputData.getProjectId() == null || inputData.getProjectId().isBlank()) {
             browseCommunityPresenter.prepareFailView("No such project exists.");
-        }
-        else if (user == null) {
+        } else if (user == null) {
             browseCommunityPresenter.prepareFailView("Not logged in!");
         } else {
             String projectId = inputData.getProjectId();
@@ -61,8 +60,7 @@ public class BrowseCommunityInteractor implements BrowseCommunityInputBoundary {
             browseCommunityPresenter.prepareFailView("Comment cannot be empty.");
         } else if (user == null) {
             browseCommunityPresenter.prepareFailView("Not logged in!");
-        }
-        else {
+        } else {
             String projectId = inputData.getProjectId();
             List<String> comments = getComments(projectId);
             comments.add(user.getDisplayName() + ": " + inputData.getComment());
