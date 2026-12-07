@@ -41,6 +41,8 @@ public class CommunityView extends JPanel implements ActionListener, CommunityVi
     private final JLabel titleLabel = new JLabel("Community Collages", SwingConstants.CENTER);
     private final JButton logoutButton = new JButton("Log Out");
 
+    private Runnable logoutAction = () -> {};
+
     public CommunityView(CommunityViewModel communityViewModel) {
         this.communityViewModel = communityViewModel;
         communityViewModel.addListener(this);
@@ -94,7 +96,7 @@ public class CommunityView extends JPanel implements ActionListener, CommunityVi
         if (source == homeButton) {
             navigateTo(HomeViewModel.VIEW_NAME);
         } else if (source == logoutButton) {
-            navigateTo("login"); //temp
+            logoutAction.run(); //temp
         }
     }
 
@@ -216,5 +218,9 @@ public class CommunityView extends JPanel implements ActionListener, CommunityVi
         } catch (IOException e) {
             return null;
         }
+    }
+
+    public void setLogoutAction(Runnable action) {
+        this.logoutAction = action;
     }
 }
