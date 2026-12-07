@@ -1,10 +1,11 @@
 package view;
 
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 /**
- * A short horizontal line of a given thickness which is shown next to each option in the Width dropdown.
+ * A short horizontal line of a given thickness which is shown
+ * next to each option in the Width dropdown.
  */
 public class LineWidthIcon implements Icon {
     private static final int ICON_WIDTH = 40;

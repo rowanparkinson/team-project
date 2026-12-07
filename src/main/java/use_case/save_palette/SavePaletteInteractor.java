@@ -2,13 +2,13 @@ package use_case.save_palette;
 
 import entity.ColourPalette;
 import entity.Project;
-
 import java.util.List;
 
 /**
  * The Save Colour Palette Interactor. Stores the generated colours in the open project's
  * ColourPalette, so they can be used for drawing. The project is kept in memory for now;
- * when Save Project is implemented, it will write the palette to a file with the rest of the project.
+ * when Save Project is implemented, it will write the palette to a file with the rest
+ * of the project.
  */
 public class SavePaletteInteractor implements SavePaletteInputBoundary {
     private final SavePaletteDataAccessInterface projectDataAccessObject;
@@ -27,23 +27,21 @@ public class SavePaletteInteractor implements SavePaletteInputBoundary {
 
         if (project == null) {
             savePalettePresenter.prepareFailView("No project is open.");
-        }
-        else if (colours == null || colours.isEmpty()) {
+        } else if (colours == null || colours.isEmpty()) {
             savePalettePresenter.prepareFailView("Generate a palette before saving it.");
-        }
-        else {
+        } else {
             final ColourPalette palette = project.getPalette();
             try {
-                palette.generate(savePaletteInputData.getBaseColour(), savePaletteInputData.getSchemeType(),
-                        colours);
-            }
-            catch (IllegalArgumentException ex) {
+                palette.generate(savePaletteInputData.getBaseColour(),
+                        savePaletteInputData.getSchemeType(), colours);
+            } catch (IllegalArgumentException ex) {
                 savePalettePresenter.prepareFailView(ex.getMessage());
                 return;
             }
             projectDataAccessObject.save(project);
 
-            final SavePaletteOutputData savePaletteOutputData = new SavePaletteOutputData(palette.getColours());
+            final SavePaletteOutputData savePaletteOutputData =
+                    new SavePaletteOutputData(palette.getColours());
             savePalettePresenter.prepareSuccessView(savePaletteOutputData);
         }
     }

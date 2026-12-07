@@ -3,6 +3,9 @@ package use_case.undo_redo;
 import entity.Layer;
 import java.util.Objects;
 
+/**
+ * Command for toggling a layer's visibility, supporting undo and redo.
+ */
 public class ToggleVisibilityCommand implements EditCommand {
     private final Layer layer;
 

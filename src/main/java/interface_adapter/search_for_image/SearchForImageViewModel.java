@@ -3,6 +3,9 @@ package interface_adapter.search_for_image;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The View Model for the SearchForImageDialog view.
+ */
 public class SearchForImageViewModel {
 
     public static final String VIEW_NAME = "Image Search";
@@ -14,6 +17,7 @@ public class SearchForImageViewModel {
     public SearchForImageState getState() {
         return this.state;
     }
+
     public void setState(SearchForImageState state) {
         this.state = state;
     }

@@ -16,6 +16,7 @@ public class CommunityViewModel {
     public CommunityState getState() {
         return this.state;
     }
+
     public void setState(CommunityState state) {
         this.state = state;
     }

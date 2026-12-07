@@ -4,24 +4,46 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Represents a colour palette containing a collection of hex colours,
+ * with an optional name, base colour, and colour scheme type.
+ */
 public class ColourPalette {
     private String name;
     private String baseColour; // hex code
     private String schemeType;
     private final List<String> colours = new ArrayList<>();
 
-    // Creates an empty palette when a new project is created.
+    /**
+     * Creates an empty palette with a default name.
+     */
     public ColourPalette() {
         this.name = "Untitled Palette";
     }
 
+    /**
+     * Creates a palette with the specified name, base colour, and scheme type.
+     *
+     * @param name the palette name
+     * @param baseColour the base colour as a six-digit hex string
+     * @param schemeType the type of colour scheme
+     * @throws IllegalArgumentException if any parameter is invalid
+     */
     public ColourPalette(String name, String baseColour, String schemeType) {
         setName(name);
         this.baseColour = validateHex(baseColour);
         this.schemeType = validateSchemeType(schemeType);
     }
 
-    // Fills the palette once the user picks a base colour and scheme.
+    /**
+     * Generates a palette using the specified base colour and scheme,
+     * replacing any existing colours.
+     *
+     * @param baseColour the base colour as a hex string
+     * @param schemeType the type of colour scheme
+     * @param newColours the generated list of colours
+     * @throws IllegalArgumentException if any parameter is invalid
+     */
     public void generate(String baseColour, String schemeType, List<String> newColours) {
         String validBase = validateHex(baseColour);
         String validScheme = validateSchemeType(schemeType);
@@ -68,6 +90,12 @@ public class ColourPalette {
         return colours.remove(colour.toUpperCase());
     }
 
+    /**
+     * Replaces the palette colours with the specified list.
+     *
+     * @param newColours the new list of colours
+     * @throws IllegalArgumentException if the list is null or contains invalid colours
+     */
     public void setColours(List<String> newColours) {
         if (newColours == null) {
             throw new IllegalArgumentException("Colour list cannot be null");
@@ -89,7 +117,8 @@ public class ColourPalette {
     }
 
     private static String validateHex(String colour) {
-        if (colour == null || !colour.matches("#[0-9A-Fa-f]{6}")) {  // the string represents hex code
+        if (colour == null || !colour.matches(
+                "#[0-9A-Fa-f]{6}")) {  // the string represents hex code
             throw new IllegalArgumentException("Colour must be a hex string like #FF0000");
         }
         return colour.toUpperCase();

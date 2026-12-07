@@ -7,6 +7,7 @@ public interface PublishProjectInputBoundary {
 
     /**
      * Executes the publishing project use case.
+     *
      * @param inputData the input data
      */
     public void execute(PublishProjectInputData inputData);

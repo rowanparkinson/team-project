@@ -1,9 +1,8 @@
 package use_case.undo_redo;
 
-import java.util.Objects;
-
 import entity.Canvas;
 import entity.Layer;
+import java.util.Objects;
 
 /**
  * Changes a layer's stacking order and supports undo.

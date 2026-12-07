@@ -15,6 +15,7 @@ public class DrawShapeController {
 
     /**
      * Executes the Draw Shape Use Case.
+     *
      * @param shapeType the chosen shape
      * @param colour the colour as a hex code
      * @param width the outline width
@@ -22,8 +23,8 @@ public class DrawShapeController {
      * @param centreY the y position of the shape's centre
      * @param size the width and height of the shape
      */
-    public void execute(String shapeType, String colour, String width, double centreX, double centreY,
-                        double size) {
+    public void execute(String shapeType, String colour, String width, double centreX,
+                        double centreY, double size) {
         final DrawShapeInputData drawShapeInputData =
                 new DrawShapeInputData(shapeType, colour, width, centreX, centreY, size);
 

@@ -1,7 +1,6 @@
 package interface_adapter.signup;
 
 import java.util.Objects;
-
 import use_case.signup.SignupInputBoundary;
 import use_case.signup.SignupInputData;
 

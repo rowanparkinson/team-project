@@ -1,7 +1,9 @@
 package use_case.edit_image;
 
-import entity.Image;
-
+/**
+ * Input data for moving or scaling an image, including its ID,
+ * position, and dimensions.
+ */
 public class EditImageInputData {
     private final String imageId;
     private final int x;
@@ -17,14 +19,24 @@ public class EditImageInputData {
         this.height = height;
     }
 
-    public int getX() { return this.x; }
+    public int getX() {
+        return this.x;
+    }
 
-    public int getY() { return this.y; }
+    public int getY() {
+        return this.y;
+    }
 
-    public int getWidth() {return this.width;}
+    public int getWidth() {
+        return this.width;
+    }
 
-    public int getHeight() {return this.height;}
+    public int getHeight() {
+        return this.height;
+    }
 
-    public String getImageId() { return this.imageId; }
+    public String getImageId() {
+        return this.imageId;
+    }
 
 }

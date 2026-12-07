@@ -7,6 +7,7 @@ public interface DrawShapeInputBoundary {
 
     /**
      * Executes the Draw Shape Use Case.
+     *
      * @param drawShapeInputData the input data for this use case
      */
     void execute(DrawShapeInputData drawShapeInputData);

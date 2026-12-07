@@ -1,12 +1,14 @@
 package data_access;
 
-import use_case.export_project.ExportProjectDataAccessInterface;
-
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import javax.imageio.ImageIO;
+import use_case.export_project.ExportProjectDataAccessInterface;
 
+/**
+ * DAO for the export project use case.
+ */
 public class ExportProjectDataAccessObject implements ExportProjectDataAccessInterface {
 
     @Override

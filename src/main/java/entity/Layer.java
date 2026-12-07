@@ -1,6 +1,11 @@
 package entity;
+
 import java.util.UUID;
 
+/**
+ * Abstract class for project layers, storing their name, visibility,
+ * position, transparency, and unique identifier.
+ */
 public abstract class Layer {
 
     private String name;
@@ -10,6 +15,9 @@ public abstract class Layer {
     private double transparency;
     private final String layerId;
 
+    /**
+     * Creates a new layer with a generated unique ID and default properties.
+     */
     public Layer(String name) {
         this.name = name;
         this.visible = true;
@@ -17,6 +25,9 @@ public abstract class Layer {
         this.layerId = UUID.randomUUID().toString();
     }
 
+    /**
+     * Reconstructs a layer with an existing ID, name, and position.
+     */
     public Layer(String layerId, String name, int x, int y) {
         this.layerId = layerId;
         this.name = name;
@@ -38,6 +49,7 @@ public abstract class Layer {
         return visible;
     }
 
+    /** Toggles the layer's visibility. */
     public void toggleLayer() {
         this.visible = !this.visible;
     }
@@ -58,6 +70,7 @@ public abstract class Layer {
         this.y = y;
     }
 
+    /** Updates the layer's position.*/
     public void setPosition(int x, int y) {
         this.x = x;
         this.y = y;

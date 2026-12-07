@@ -5,7 +5,6 @@ import entity.Drawing;
 import entity.Image;
 import entity.Layer;
 import entity.Stroke;
-
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -44,8 +43,7 @@ public class CanvasRenderer {
             if (layer instanceof Image) {
                 Image image = (Image) layer;
                 g.drawImage(image.getEditedImage(), image.getX(), image.getY(), null);
-            }
-            else if (layer instanceof Drawing) {
+            } else if (layer instanceof Drawing) {
                 drawStrokes(g, (Drawing) layer);
             }
         }
@@ -53,7 +51,6 @@ public class CanvasRenderer {
         return result;
     }
 
-    // Stroke points are canvas coordinates (DrawingPanel doesn't offset them by the layer x/y either).
     private void drawStrokes(Graphics2D g, Drawing drawing) {
         for (Stroke stroke : drawing.getStrokes()) {
             List<Point2D.Double> points = stroke.getPoints();
@@ -74,7 +71,8 @@ public class CanvasRenderer {
             for (int i = 1; i < points.size(); i++) {
                 path.lineTo(points.get(i).x, points.get(i).y);
             }
-            g.setStroke(new BasicStroke((float) width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setStroke(new BasicStroke((float) width,
+                    BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.draw(path);
         }
     }

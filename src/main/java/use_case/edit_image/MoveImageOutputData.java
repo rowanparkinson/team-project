@@ -1,5 +1,8 @@
 package use_case.edit_image;
 
+/**
+ * Output data for a successful image move.
+ */
 public class MoveImageOutputData {
 
     private final String imageId;
@@ -12,10 +15,16 @@ public class MoveImageOutputData {
         this.y = y;
     }
 
-    public String getImageId() {return this.imageId;}
+    public String getImageId() {
+        return this.imageId;
+    }
 
-    public int getX() {return this.x;}
+    public int getX() {
+        return this.x;
+    }
 
-    public int getY() {return this.y;}
+    public int getY() {
+        return this.y;
+    }
 
 }

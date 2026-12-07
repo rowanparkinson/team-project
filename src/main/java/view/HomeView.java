@@ -1,25 +1,39 @@
 package view;
 
-import entity.Project;
 import entity.User;
 import interface_adapter.home.HomeViewModel;
 import interface_adapter.home.HomeViewModelListener;
-
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
 
+/**
+ * Home view that displays the user's saved projects and provides
+ * navigation to project creation, project opening, and logout.
+ */
 public class HomeView extends JPanel implements ActionListener, HomeViewModelListener {
     private final HomeViewModel homeViewModel;
     private Runnable createProjectAction = () -> {};
     private Runnable logoutAction = () -> {};
     private Runnable communityAction = () -> {};
     private java.util.function.Consumer<String> openProjectAction = id -> {};
-    public void setCreateProjectAction(Runnable action) { createProjectAction = action; }
-    public void setLogoutAction(Runnable action) { logoutAction = action; }
-    public void setOpenProjectAction(java.util.function.Consumer<String> action) { openProjectAction = action; }
-    public void setCommunityAction(Runnable action) { communityAction = action;}
+
+    public void setCreateProjectAction(Runnable action) {
+        createProjectAction = action;
+    }
+
+    public void setLogoutAction(Runnable action) {
+        logoutAction = action;
+    }
+
+    public void setOpenProjectAction(java.util.function.Consumer<String> action) {
+        openProjectAction = action;
+    }
+
+    public void setCommunityAction(Runnable action) {
+        communityAction = action;
+    }
 
     // Main panels
     private final JPanel headerPanel = new JPanel();
@@ -62,7 +76,8 @@ public class HomeView extends JPanel implements ActionListener, HomeViewModelLis
         headerPanel.setLayout(new BorderLayout());
         greetingLabel.setFont(greetingLabel.getFont().deriveFont(Font.BOLD, 24f));
         User currentUser = homeViewModel.getState().getUser();
-        greetingLabel.setText(currentUser == null ? "" : "Hello, " + currentUser.getDisplayName() + "!");
+        greetingLabel.setText(currentUser == null ? "" : "Hello, "
+                + currentUser.getDisplayName() + "!");
         headerPanel.add(greetingLabel, BorderLayout.WEST);
         headerPanel.add(logoutButton, BorderLayout.EAST);
     }
@@ -76,8 +91,6 @@ public class HomeView extends JPanel implements ActionListener, HomeViewModelLis
     private void createProjectsPanel() {
         projectsPanel.setLayout(new BorderLayout(10, 10));
 
-        JPanel projectsContentPanel = new JPanel(new BorderLayout(5, 5));
-
         JLabel projectsLabel = new JLabel("My Projects");
         projectsLabel.setFont(projectsLabel.getFont().deriveFont(Font.BOLD, 20f));
 
@@ -88,6 +101,7 @@ public class HomeView extends JPanel implements ActionListener, HomeViewModelLis
         projectsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         projectsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
+        JPanel projectsContentPanel = new JPanel(new BorderLayout(5, 5));
         projectsContentPanel.add(projectsLabel, BorderLayout.NORTH);
         projectsContentPanel.add(projectsScrollPane, BorderLayout.CENTER);
 
@@ -99,7 +113,8 @@ public class HomeView extends JPanel implements ActionListener, HomeViewModelLis
         User user = homeViewModel.getState().getUser();
         projectListPanel.removeAll();
 
-        for (use_case.open_project.SavedProjectSummary project : homeViewModel.getState().getSavedProjects()) {
+        for (use_case.open_project.SavedProjectSummary project
+                : homeViewModel.getState().getSavedProjects()) {
             JButton projectButton = new JButton(project.getName());
             projectButton.setActionCommand("openProject:" + project.getId());
 

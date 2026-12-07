@@ -2,6 +2,9 @@ package use_case.undo_redo;
 
 import java.util.Objects;
 
+/**
+ * Interactor for the undo/redo use case.
+ */
 public class UndoRedoInteractor implements UndoRedoInputBoundary {
     private final EditHistory editHistory;
     private final UndoRedoOutputBoundary presenter;
@@ -18,8 +21,7 @@ public class UndoRedoInteractor implements UndoRedoInputBoundary {
     public void undo() {
         if (editHistory.undo()) {
             presenter.prepareSuccessView(createOutputData());
-        }
-        else {
+        } else {
             presenter.prepareFailView(
                     "There are no actions to undo.", createOutputData());
         }
@@ -29,8 +31,7 @@ public class UndoRedoInteractor implements UndoRedoInputBoundary {
     public void redo() {
         if (editHistory.redo()) {
             presenter.prepareSuccessView(createOutputData());
-        }
-        else {
+        } else {
             presenter.prepareFailView(
                     "There are no actions to redo.", createOutputData());
         }

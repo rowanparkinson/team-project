@@ -9,6 +9,8 @@ public class GeneratePaletteInputData {
     private final String schemeType;
 
     /**
+     * Creates Input Data.
+     *
      * @param baseColour the base colour as a hex code, e.g. "#3366CC"
      * @param schemeType the scheme mode, e.g. "analogic"
      */

@@ -1,11 +1,15 @@
 package view;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
+/**
+ * Dialog for publishing a project to the community, allowing users
+ * to provide a title and description before publishing.
+ */
 public class PublishProjectDialogView extends JDialog implements ActionListener {
 
     private boolean published = false;

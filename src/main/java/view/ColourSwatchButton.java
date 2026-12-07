@@ -1,7 +1,7 @@
 package view;
 
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 /**
  * A square button that is filled with one colour.
@@ -15,6 +15,8 @@ public class ColourSwatchButton extends JButton {
     private boolean chosen;
 
     /**
+     * Create the colour swatch button.
+     *
      * @param size the width and height of the square, in pixels
      */
     public ColourSwatchButton(int size) {
@@ -68,8 +70,7 @@ public class ColourSwatchButton extends JButton {
             }
             g.setColor(Color.WHITE);
             g.drawRect(3, 3, w - 7, h - 7);
-        }
-        else {
+        } else {
             g.setColor(getModel().isRollover() && isEnabled() ? Color.DARK_GRAY : BORDER_COLOUR);
             g.drawRect(0, 0, w - 1, h - 1);
         }

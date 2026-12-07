@@ -18,7 +18,8 @@ public class BrowseCommunityController {
     }
 
     /**
-     * Executes user liking a post
+     * Executes user liking a post.
+     *
      * @param projectId id of the project liked
      */
     public void execute(String projectId) {
@@ -27,17 +28,19 @@ public class BrowseCommunityController {
     }
 
     /**
-     * Executes user commenting on a post
+     * Executes user commenting on a post.
+     *
      * @param projectId id of the project commented
      * @param comment the comment User posted
      */
     public void execute(String projectId, String comment) {
-        BrowseCommunityCommentInputData inputData = new BrowseCommunityCommentInputData(projectId, comment);
+        BrowseCommunityCommentInputData inputData =
+                new BrowseCommunityCommentInputData(projectId, comment);
         browseCommunityInputBoundary.addComment(inputData);
     }
 
     /**
-     * Executes loading posts from community data
+     * Executes loading posts from community data.
      */
     public void loadCommunity() {
         browseCommunityInputBoundary.loadCommunity();

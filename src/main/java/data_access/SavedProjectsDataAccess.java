@@ -1,26 +1,30 @@
 package data_access;
 
 import entity.*;
-import use_case.InMemoryProjectDataAccessInterface;
-import use_case.LoadedProjectDataAccessInterface;
-import use_case.create_project.CreateProjectDataAccessInterface;
-import use_case.draw_shape.DrawShapeDataAccessInterface;
-import use_case.free_draw.FreeDrawDataAccessInterface;
-import use_case.move_shape.MoveShapeDataAccessInterface;
-import use_case.move_stroke.MoveStrokeDataAccessInterface;
-import use_case.open_project.OpenProjectDataAccessInterface;
-import use_case.save_palette.SavePaletteDataAccessInterface;
-import use_case.save_project.SaveProjectDataAccessInterface;
-import use_case.manage_layers.ManageLayersDataAccessInterface;
-import use_case.publish_project.LocalDataAccessInterface;
-import use_case.open_project.SavedProjectSummary;
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
+import javax.imageio.ImageIO;
+import use_case.InMemoryProjectDataAccessInterface;
+import use_case.LoadedProjectDataAccessInterface;
+import use_case.create_project.CreateProjectDataAccessInterface;
+import use_case.draw_shape.DrawShapeDataAccessInterface;
+import use_case.free_draw.FreeDrawDataAccessInterface;
+import use_case.manage_layers.ManageLayersDataAccessInterface;
+import use_case.move_shape.MoveShapeDataAccessInterface;
+import use_case.move_stroke.MoveStrokeDataAccessInterface;
+import use_case.open_project.OpenProjectDataAccessInterface;
+import use_case.open_project.SavedProjectSummary;
+import use_case.publish_project.LocalDataAccessInterface;
+import use_case.save_palette.SavePaletteDataAccessInterface;
+import use_case.save_project.SaveProjectDataAccessInterface;
 
+/**
+ * Data access object for managing saved projects, including loading, saving,
+ * and tracking project state and modifications.
+ */
 public class SavedProjectsDataAccess implements LocalDataAccessInterface,
         LoadedProjectDataAccessInterface, ManageLayersDataAccessInterface,
         SaveProjectDataAccessInterface, CreateProjectDataAccessInterface,
@@ -28,28 +32,49 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
         DrawShapeDataAccessInterface, MoveShapeDataAccessInterface,
         MoveStrokeDataAccessInterface, SavePaletteDataAccessInterface,
         InMemoryProjectDataAccessInterface {
+
     private final Path indexPath;
     private final ProjectFileWriter writer = new ProjectFileWriter();
     private final Set<String> cleanProjectIds = new HashSet<>();
     private Project currentProject;
     private final Map<String, Project> loadedProjects = new HashMap<>();
 
-    @Override public void save(Project project) { saveProject(project); }
-    @Override public boolean needsSaving(String projectId) { return !cleanProjectIds.contains(projectId); }
-    @Override public void markSaved(String projectId) { cleanProjectIds.add(projectId); }
-    @Override public void markDirty(String projectId) { cleanProjectIds.remove(projectId); }
+    @Override public void save(Project project) {
+        saveProject(project);
+    }
 
-    public SavedProjectsDataAccess() { this(Paths.get("local_data/projects.csv")); }
-    public SavedProjectsDataAccess(Path indexPath) { this.indexPath = indexPath; }
+    @Override public boolean needsSaving(String projectId) {
+        return !cleanProjectIds.contains(projectId);
+    }
+
+    @Override public void markSaved(String projectId) {
+        cleanProjectIds.add(projectId);
+    }
+
+    @Override public void markDirty(String projectId) {
+        cleanProjectIds.remove(projectId);
+    }
+
+    public SavedProjectsDataAccess(Path indexPath) {
+        this.indexPath = indexPath;
+    }
+
+    public SavedProjectsDataAccess() {
+        this(Paths.get("local_data/projects.csv"));
+    }
 
     @Override
     public Project findProject(String projectId) {
-        try { return loadSavedProject(projectId); }
-        catch (IOException exception) {
+        try {
+            return loadSavedProject(projectId);
+        } catch (IOException exception) {
             throw new UncheckedIOException("Could not read project.", exception);
         }
     }
 
+    /**
+     * Retrieves summaries of all saved projects whose project files exist.
+     */
     public List<SavedProjectSummary> listSavedProjects() throws IOException {
         List<SavedProjectSummary> result = new ArrayList<>();
         for (String[] entry : readIndex()) {
@@ -60,8 +85,13 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
         return result;
     }
 
+    /**
+     * Loads a saved project by its ID, returning it from memory if already loaded.
+     */
     public Project loadSavedProject(String projectId) throws IOException {
-        if (containsProject(projectId)) { return getProject(projectId); }
+        if (containsProject(projectId)) {
+            return getProject(projectId);
+        }
         for (String[] entry : readIndex()) {
             if (entry[0].equals(projectId)) {
                 Project project = readProjectFromFile(entry[2]);
@@ -78,10 +108,14 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
 
     private List<String[]> readIndex() throws IOException {
         List<String[]> result = new ArrayList<>();
-        if (!Files.exists(indexPath)) { return result; }
+        if (!Files.exists(indexPath)) {
+            return result;
+        }
         Set<String> ids = new HashSet<>();
         for (String line : Files.readAllLines(indexPath, StandardCharsets.UTF_8)) {
-            if (line.isBlank()) { continue; }
+            if (line.isBlank()) {
+                continue;
+            }
             String[] columns = parseRow(line);
             if (columns.length != 3 || columns[0].isBlank() || columns[2].isBlank()
                     || !ids.add(columns[0])) {
@@ -98,11 +132,14 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
         boolean canvasFound = false;
         Set<String> layerIds = new HashSet<>();
         int lineNumber = 0;
-        try (BufferedReader reader = Files.newBufferedReader(Paths.get(filePath), StandardCharsets.UTF_8)) {
+        try (BufferedReader reader = Files.newBufferedReader(
+                Paths.get(filePath), StandardCharsets.UTF_8)) {
             String line;
             while ((line = reader.readLine()) != null) {
                 lineNumber++;
-                if (line.isBlank()) { continue; }
+                if (line.isBlank()) {
+                    continue;
+                }
                 String[] col = parseRow(line);
                 String type = col[0];
                 if (type.equals("PROJECT")) {
@@ -113,11 +150,15 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
                     strictBoolean(col[3]);
                     project = getProjectRowInfo(col);
                 } else {
-                    if (project == null) { throw new IOException("Missing project header."); }
+                    if (project == null) {
+                        throw new IOException("Missing project header.");
+                    }
                     switch (type) {
                         case "CANVAS":
                             require(col, 4);
-                            if (canvasFound) { throw new IOException("Duplicate canvas."); }
+                            if (canvasFound) {
+                                throw new IOException("Duplicate canvas.");
+                            }
                             project.setCanvas(getCanvasRowInfo(col));
                             canvasFound = true;
                             break;
@@ -144,7 +185,9 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
                                 Shape shape = new Shape(col[1], col[2], Integer.parseInt(col[4]),
                                         Integer.parseInt(col[5]), ShapeType.valueOf(col[7]), col[8],
                                         Double.parseDouble(col[9]), Double.parseDouble(col[10]));
-                                if (!Boolean.parseBoolean(col[3])) { shape.toggleLayer(); }
+                                if (!Boolean.parseBoolean(col[3])) {
+                                    shape.toggleLayer();
+                                }
                                 shape.adjustTransparency(alpha);
                                 project.getCanvas().addLayer(shape);
                             } else {
@@ -154,9 +197,12 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
                             break;
                         case "STROKE":
                             require(col, 4);
-                            if (currentDrawing == null) { throw new IOException("Stroke has no drawing layer."); }
+                            if (currentDrawing == null) {
+                                throw new IOException("Stroke has no drawing layer.");
+                            }
                             double strokeWidth = Double.parseDouble(col[2]);
-                            if (!Double.isFinite(strokeWidth) || strokeWidth <= 0 || strokeWidth > Float.MAX_VALUE) {
+                            if (!Double.isFinite(strokeWidth) || strokeWidth <= 0
+                                    || strokeWidth > Float.MAX_VALUE) {
                                 throw new IOException("Invalid stroke width.");
                             }
                             Stroke stroke = getStrokeRowInfo(col);
@@ -174,7 +220,9 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
         } catch (IllegalArgumentException | IndexOutOfBoundsException exception) {
             throw new IOException("Invalid project data near line " + lineNumber + ".", exception);
         }
-        if (project == null || !canvasFound) { throw new IOException("Incomplete project file."); }
+        if (project == null || !canvasFound) {
+            throw new IOException("Incomplete project file.");
+        }
         return project;
     }
 
@@ -192,13 +240,17 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
     }
 
     private static void require(String[] row, int size) throws IOException {
-        if (row.length != size) { throw new IOException("Wrong number of columns."); }
+        if (row.length != size) {
+            throw new IOException("Wrong number of columns.");
+        }
     }
+
     private static void strictBoolean(String value) throws IOException {
         if (!value.equals("true") && !value.equals("false")) {
             throw new IOException("Invalid boolean value.");
         }
     }
+
     // Accept both the Save writer's plain fields and existing quoted CSV fields.
     private static String[] parseRow(String line) throws IOException {
         List<String> result = new ArrayList<>();
@@ -209,19 +261,33 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
             char c = line.charAt(i);
             if (quoted) {
                 if (c == '"' && i + 1 < line.length() && line.charAt(i + 1) == '"') {
-                    field.append('"'); i++;
-                } else if (c == '"') { quoted = false; closed = true; }
-                else { field.append(c); }
+                    field.append('"');
+                    i++;
+                } else if (c == '"') {
+                    quoted = false;
+                    closed = true;
+                } else {
+                    field.append(c);
+                }
             } else if (c == ',') {
-                result.add(field.toString()); field.setLength(0); closed = false;
-            } else if (c == '"' && field.length() == 0 && !closed) { quoted = true; }
-            else if (closed || c == '"') { throw new IOException("Invalid CSV quoting."); }
-            else { field.append(c); }
+                result.add(field.toString());
+                field.setLength(0);
+                closed = false;
+            } else if (c == '"' && field.length() == 0 && !closed) {
+                quoted = true;
+            } else if (closed || c == '"') {
+                throw new IOException("Invalid CSV quoting.");
+            } else {
+                field.append(c);
+            }
         }
-        if (quoted) { throw new IOException("Unclosed CSV field."); }
+        if (quoted) {
+            throw new IOException("Unclosed CSV field.");
+        }
         result.add(field.toString());
         return result.toArray(new String[0]);
     }
+
     private static Project getProjectRowInfo(String[] col) {
         Project project;
         String id = col[1];
@@ -337,8 +403,11 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
     public void unloadProject(String projectId) {
         loadedProjects.remove(projectId);
         cleanProjectIds.remove(projectId);
-        if (currentProject != null && currentProject.getId().equals(projectId)) { currentProject = null; }
+        if (currentProject != null && currentProject.getId().equals(projectId)) {
+            currentProject = null;
+        }
     }
+
     @Override
     public void writeProject(Project project) throws IOException {
         Path root = indexPath.toAbsolutePath().getParent();
@@ -373,7 +442,8 @@ public class SavedProjectsDataAccess implements LocalDataAccessInterface,
             }
 
             @Override
-            public FileVisitResult postVisitDirectory(Path current, IOException failure) throws IOException {
+            public FileVisitResult postVisitDirectory(Path current,
+                                                      IOException failure) throws IOException {
                 if (failure != null) {
                     throw failure;
                 }

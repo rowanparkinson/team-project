@@ -7,6 +7,7 @@ public interface SavePaletteInputBoundary {
 
     /**
      * Executes the Save Colour Palette Use Case.
+     *
      * @param savePaletteInputData the input data for this use case
      */
     void execute(SavePaletteInputData savePaletteInputData);

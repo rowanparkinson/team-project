@@ -7,6 +7,7 @@ public interface MoveShapeInputBoundary {
 
     /**
      * Executes the Move Shape Use Case.
+     *
      * @param moveShapeInputData the input data for this use case
      */
     void execute(MoveShapeInputData moveShapeInputData);

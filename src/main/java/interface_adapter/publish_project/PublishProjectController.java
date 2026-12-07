@@ -15,12 +15,14 @@ public class PublishProjectController {
 
     /**
      * Executes the Login Use Case.
+     *
      * @param projectId the project id of the publishing project
      * @param name the password of the publishing project
      * @param description the description of the publishing project
      */
     public void execute(String projectId, String name, String description) {
-        PublishProjectInputData inputData = new PublishProjectInputData(projectId, name, description);
+        PublishProjectInputData inputData =
+                new PublishProjectInputData(projectId, name, description);
         publishProjectInputBoundary.execute(inputData);
     }
 }

@@ -5,6 +5,9 @@ import interface_adapter.canvas.CanvasViewModel;
 import use_case.export_project.ExportProjectOutputBoundary;
 import use_case.export_project.ExportProjectOutputData;
 
+/**
+ * Presenter for project export operations that updates the canvas view model.
+ */
 public class ExportProjectPresenter implements ExportProjectOutputBoundary {
 
     private final CanvasViewModel canvasViewModel;

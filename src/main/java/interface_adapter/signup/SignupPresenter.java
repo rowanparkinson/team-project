@@ -1,10 +1,9 @@
 package interface_adapter.signup;
 
-import java.util.Objects;
-
 import interface_adapter.ViewManagerModel;
 import interface_adapter.login.LoginState;
 import interface_adapter.login.LoginViewModel;
+import java.util.Objects;
 import use_case.signup.SignupOutputBoundary;
 import use_case.signup.SignupOutputData;
 

@@ -1,13 +1,15 @@
 package view;
 
 import interface_adapter.manage_layers.ManageLayersController;
-
-import javax.swing.*;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.Transferable;
 import java.util.function.Supplier;
+import javax.swing.*;
 
+/**
+ * Handles drag-and-drop reordering of layers in the layer list.
+ */
 public class LayerTransferHandler extends TransferHandler {
     private final JList<String> layerList;
     private final Supplier<String> projectIdSupplier;
@@ -51,8 +53,7 @@ public class LayerTransferHandler extends TransferHandler {
             }
             controller.reorderLayer(projectIdSupplier.get(), from, to);
             return true;
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             return false;
         }
     }

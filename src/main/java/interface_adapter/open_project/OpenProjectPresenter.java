@@ -1,16 +1,11 @@
 package interface_adapter.open_project;
 
-import interface_adapter.home.HomeViewModel;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.canvas.CanvasState;
 import interface_adapter.canvas.CanvasViewModel;
 import interface_adapter.free_draw.FreeDrawState;
 import interface_adapter.free_draw.FreeDrawViewModel;
-import use_case.open_project.OpenProjectOutputBoundary;
-import use_case.open_project.OpenProjectOutputData;
-import use_case.open_project.OpenProjectOutputData.LayerData;
-import use_case.open_project.OpenProjectOutputData.StrokeData;
-import use_case.open_project.SavedProjectSummary;
+import interface_adapter.home.HomeViewModel;
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
@@ -18,7 +13,16 @@ import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
+import use_case.open_project.OpenProjectOutputBoundary;
+import use_case.open_project.OpenProjectOutputData;
+import use_case.open_project.OpenProjectOutputData.LayerData;
+import use_case.open_project.OpenProjectOutputData.StrokeData;
+import use_case.open_project.SavedProjectSummary;
 
+/**
+ * Presenter for opening projects and updating the relevant view models
+ * and view manager.
+ */
 public class OpenProjectPresenter implements OpenProjectOutputBoundary {
     private final HomeViewModel home;
     private final CanvasViewModel canvas;
@@ -79,13 +83,17 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
                     strokes.add(new CanvasState.DrawnStroke(layer.id, stroke.id,
                             stroke.colour, stroke.width, points));
                 }
-                rendered.add(new CanvasState.DrawnDrawing(layer.id, layer.visible, strokes, layer.transparency));
+                rendered.add(new CanvasState.DrawnDrawing(layer.id, layer.visible,
+                        strokes, layer.transparency));
             } else if (layer.shapeType != null) {
-                rendered.add(new CanvasState.DrawnShape(layer.id, layer.shapeType, layer.shapeColour,
-                        layer.shapeWidth, layer.shapeSize, layer.x, layer.y, layer.visible, layer.transparency));
+                rendered.add(new CanvasState.DrawnShape(layer.id,
+                        layer.shapeType, layer.shapeColour,
+                        layer.shapeWidth, layer.shapeSize, layer.x,
+                        layer.y, layer.visible, layer.transparency));
             } else if (layer.image != null) {
                 BufferedImage pixels = render(layer, data.width, data.height);
-                rendered.add(new CanvasState.DrawnImage(layer.id, pixels, layer.x, layer.y, layer.visible));
+                rendered.add(new CanvasState.DrawnImage(layer.id, pixels,
+                        layer.x, layer.y, layer.visible));
             }
         }
         state.setLayerNames(names);
@@ -107,8 +115,11 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
         try {
             graphics.setComposite(AlphaComposite.getInstance(
                     AlphaComposite.SRC_OVER, (float) layer.transparency));
-            graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            if (layer.image != null) { graphics.drawImage(layer.image, 0, 0, null); }
+            graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            if (layer.image != null) {
+                graphics.drawImage(layer.image, 0, 0, null);
+            }
             for (StrokeData stroke : layer.strokes) {
                 graphics.setColor(Color.decode(stroke.colour));
                 graphics.setStroke(new BasicStroke((float) stroke.width,
@@ -126,7 +137,9 @@ public class OpenProjectPresenter implements OpenProjectOutputBoundary {
                     graphics.draw(path);
                 }
             }
-        } finally { graphics.dispose(); }
+        } finally {
+            graphics.dispose();
+        }
         return pixels;
     }
 }

@@ -1,11 +1,10 @@
 package interface_adapter.logout;
 
-import java.util.Objects;
-
+import interface_adapter.ViewManagerModel;
 import interface_adapter.home.HomeState;
 import interface_adapter.home.HomeViewModel;
-import interface_adapter.ViewManagerModel;
 import interface_adapter.login.LoginViewModel;
+import java.util.Objects;
 import use_case.logout.LogoutOutputBoundary;
 
 /**

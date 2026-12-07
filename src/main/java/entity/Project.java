@@ -1,9 +1,11 @@
 package entity;
+
 import java.util.List;
 import java.util.UUID;
 
 /**
- * An entity representing a project. Projects have a id, name, published status, holds canvas and palette.
+ * An entity representing a project. Projects have an id, name, published status,
+ * holds canvas and palette.
  */
 public class Project {
     private final String id; // unique id
@@ -14,6 +16,7 @@ public class Project {
 
     /**
      * Creates a new project with the given name.
+     *
      * @param name the project name
      */
     public Project(String name) {
@@ -24,12 +27,17 @@ public class Project {
 
         if (name.isEmpty()) {
             this.name = "My Project";
-        }
-        else {
+        } else {
             this.name = name;
         }
     }
 
+    /**
+     * Creates a new project with the specified name and ID.
+     *
+     * @param name the project name
+     * @param id the unique project id
+     */
     public Project(String name, String id) {
         this.id = id;
         canvas = new Canvas();
@@ -38,8 +46,7 @@ public class Project {
 
         if (name.isEmpty()) {
             this.name = "My Project";
-        }
-        else {
+        } else {
             this.name = name;
         }
     }
@@ -48,6 +55,12 @@ public class Project {
         return id;
     }
 
+    /**
+     * Updates the project name.
+     *
+     * @param name the new project name
+     * @throws IllegalArgumentException if the name is null or blank
+     */
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Project name cannot be empty.");

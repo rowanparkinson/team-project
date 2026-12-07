@@ -2,7 +2,6 @@ package interface_adapter.browse_community;
 
 import entity.CommunityPost;
 import entity.User;
-
 import java.util.List;
 
 /**
@@ -18,6 +17,7 @@ public class CommunityState {
     public void setUser(User user) {
         this.user = user;
     }
+
     public User getUser() {
         return user;
     }
@@ -29,6 +29,7 @@ public class CommunityState {
     public void setLikes(List<String> likes) {
         this.likes = likes;
     }
+
     public List<String> getLikes() {
         return likes;
     }
@@ -36,6 +37,7 @@ public class CommunityState {
     public void setComments(List<String> comments) {
         this.comments = comments;
     }
+
     public List<String> getComments() {
         return comments;
     }
@@ -43,6 +45,7 @@ public class CommunityState {
     public void setPosts(List<CommunityPost> posts) {
         this.posts = posts;
     }
+
     public List<CommunityPost> getPosts() {
         return posts;
     }

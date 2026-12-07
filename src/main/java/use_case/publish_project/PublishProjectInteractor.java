@@ -2,9 +2,8 @@ package use_case.publish_project;
 
 import entity.Project;
 import entity.User;
-import use_case.authentication.UserSession;
-
 import java.io.IOException;
+import use_case.authentication.UserSession;
 
 /**
  * The Publishing Project Interactor.
@@ -16,8 +15,10 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
     private final UserSession userSession;
 
     public PublishProjectInteractor(LocalDataAccessInterface localDataAccessInterface,
-                                    PublishProjectDataAccessInterface publishProjectDataAccessInterface,
-                                    PublishProjectOutputBoundary publishProjectOutputBoundary, UserSession userSession) {
+                                    PublishProjectDataAccessInterface
+                                            publishProjectDataAccessInterface,
+                                    PublishProjectOutputBoundary publishProjectOutputBoundary,
+                                    UserSession userSession) {
         this.projectDataAccess = localDataAccessInterface;
         this.communityDataAccessObject = publishProjectDataAccessInterface;
         this.publishProjectPresenter = publishProjectOutputBoundary;
@@ -44,8 +45,7 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
                 if (project.getIsPublished()) {
                     republishProject(project, inputData.getProjectId(), inputData.getName(),
                             inputData.getDescription(), user.getUserId(), user.getDisplayName());
-                }
-                else {
+                } else {
                     publishProject(project, inputData.getProjectId(), inputData.getName(),
                             inputData.getDescription(), user.getUserId(), user.getDisplayName());
                 }
@@ -55,11 +55,13 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
                     projectDataAccess.markSaved(project.getId());
                 } catch (IOException e) {
                     publishProjectPresenter.prepareFailView(
-                            "Published to community, but failed to save locally: " + e.getMessage());
+                            "Published to community, but failed to save locally: "
+                                    + e.getMessage());
                     return;
                 }
 
-                final PublishProjectOutputData outputData = new PublishProjectOutputData(inputData.getName());
+                final PublishProjectOutputData outputData =
+                        new PublishProjectOutputData(inputData.getName());
                 publishProjectPresenter.prepareSuccessView(outputData);
             }
         }
@@ -69,12 +71,16 @@ public class PublishProjectInteractor implements PublishProjectInputBoundary {
         return projectDataAccess.findProject(projectId);
     }
 
-    private void publishProject(Project project, String projectId, String name, String description, String userId, String displayName) {
+    private void publishProject(Project project, String projectId, String name,
+                                String description, String userId, String displayName) {
         project.updateIsPublished();
-        communityDataAccessObject.addToCommunity(project, projectId, name, description, userId, displayName);
+        communityDataAccessObject.addToCommunity(project, projectId, name,
+                description, userId, displayName);
     }
 
-    private void republishProject(Project project, String projectId, String name, String description, String userId, String displayName) {
-        communityDataAccessObject.modifyInCommunity(project, projectId, name, description, userId, displayName);
+    private void republishProject(Project project, String projectId, String name,
+                                  String description, String userId, String displayName) {
+        communityDataAccessObject.modifyInCommunity(project, projectId, name,
+                description, userId, displayName);
     }
 }

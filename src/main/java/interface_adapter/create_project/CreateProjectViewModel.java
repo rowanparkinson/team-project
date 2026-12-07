@@ -3,6 +3,9 @@ package interface_adapter.create_project;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
+/**
+ * The View Model for creating a project.
+ */
 public class CreateProjectViewModel {
     public static final String VIEW_NAME = "create_project";
     private final PropertyChangeSupport support =
@@ -14,6 +17,9 @@ public class CreateProjectViewModel {
     private int width;
     private int height;
 
+    /**
+     * Sets the view model state to indicate successful project creation.
+     */
     public void setSuccess(
             String projectName, int width, int height) {
         this.projectName = projectName;
@@ -25,6 +31,9 @@ public class CreateProjectViewModel {
         support.firePropertyChange("result", null, message);
     }
 
+    /**
+     * Sets the view model state to indicate project creation failure.
+     */
     public void setError(String message) {
         this.successful = false;
         this.message = message;

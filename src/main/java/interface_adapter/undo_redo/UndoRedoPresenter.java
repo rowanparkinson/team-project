@@ -1,9 +1,8 @@
 package interface_adapter.undo_redo;
 
-import java.util.Objects;
-
 import interface_adapter.canvas.CanvasState;
 import interface_adapter.canvas.CanvasViewModel;
+import java.util.Objects;
 import use_case.undo_redo.UndoRedoOutputBoundary;
 import use_case.undo_redo.UndoRedoOutputData;
 

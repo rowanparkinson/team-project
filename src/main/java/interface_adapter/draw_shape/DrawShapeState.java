@@ -1,13 +1,11 @@
 package interface_adapter.draw_shape;
 
-import interface_adapter.canvas.CanvasState;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 /**
- * The state for the Draw Shape View Model
+ * The state for the Draw Shape View Model.
  */
 public class DrawShapeState {
     private String selectedShapeType = "CIRCLE"; // initial shape

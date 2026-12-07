@@ -1,14 +1,13 @@
 package data_access;
+
 import entity.Canvas;
 import entity.ColourPalette;
 import entity.Drawing;
 import entity.Image;
 import entity.Layer;
 import entity.Project;
-import entity.Stroke;
 import entity.Shape;
-
-import javax.imageio.ImageIO;
+import entity.Stroke;
 import java.awt.geom.Point2D;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -17,9 +16,13 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
+import javax.imageio.ImageIO;
 
+/**
+ * Writes a project's data to a file in the specified directory.
+ */
 public class ProjectFileWriter {
-    public Path write(Project project, Path directory) throws IOException{
+    public Path write(Project project, Path directory) throws IOException {
         Files.createDirectories(directory);
         List<String> rows = new ArrayList<>();
 
@@ -83,7 +86,8 @@ public class ProjectFileWriter {
                 );
             } else if (layer instanceof Shape) {
                 Shape shape = (Shape) layer;
-                rows.add(layerRow("SHAPE", shape) + "," + row(shape.getType(), shape.getColour(), shape.getWidth(), shape.getSize()));
+                rows.add(layerRow("SHAPE", shape) + "," + row(shape.getType(),
+                        shape.getColour(), shape.getWidth(), shape.getSize()));
             } else {
                 throw new IOException(
                         "Unsupported layer type: "

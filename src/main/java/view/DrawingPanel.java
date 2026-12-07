@@ -13,8 +13,6 @@ import interface_adapter.free_draw.FreeDrawViewModel;
 import interface_adapter.free_draw.FreeDrawViewModelListener;
 import interface_adapter.move_shape.MoveShapeController;
 import interface_adapter.move_stroke.MoveStrokeController;
-
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -26,6 +24,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import javax.swing.*;
 
 /**
  * The drawing surface in the middle of the Canvas View.
@@ -101,6 +100,10 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     private Point mousePosition;
     private boolean sampling;
 
+    /**
+     * Creates a drawing panel and registers listeners for drawing, shape, and image
+     * state changes.
+     */
     public DrawingPanel(CanvasViewModel canvasViewModel, FreeDrawViewModel freeDrawViewModel,
                         DrawShapeViewModel drawShapeViewModel) {
         this.canvasViewModel = canvasViewModel;
@@ -114,21 +117,20 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
             public void mousePressed(MouseEvent e) {
                 if (colourPickedCallback != null) {
                     // Eyedropper click (right-click cancels, any other click picks the colour)
-                    finishPickingColour(SwingUtilities.isRightMouseButton(e) ? null : colourAt(e.getX(), e.getY()));
+                    finishPickingColour(SwingUtilities.isRightMouseButton(e) ? null
+                            : colourAt(e.getX(), e.getY()));
                     return;
                 }
                 if (tool == Tool.DRAW) {
                     currentPoints.clear();
                     currentPoints.add(new Point2D.Double(e.getX(), e.getY()));
                     repaint();
-                }
-                else if (tool == Tool.SHAPE) {
+                } else if (tool == Tool.SHAPE) {
                     // Start sizing a new shape from where the mouse was pressed
                     shapeStart = new Point2D.Double(e.getX(), e.getY());
                     shapeEnd = shapeStart;
                     repaint();
-                }
-                else if (tool == Tool.SELECT) {
+                } else if (tool == Tool.SELECT) {
                     // Reset selection
                     draggedImage = null;
                     draggedShape = null;
@@ -162,7 +164,7 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
 
                     } else if (layer instanceof CanvasState.DrawnShape) {
                         startDraggingShapeAt(e.getX(), e.getY());
-                    } else if (layer instanceof CanvasState.DrawnDrawing){
+                    } else if (layer instanceof CanvasState.DrawnDrawing) {
                         startDraggingStrokeAt(e.getX(), e.getY());
                     }
                     repaint();
@@ -191,18 +193,15 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
                 if (tool == Tool.DRAW && !currentPoints.isEmpty()) {
                     addPointIfMoved(e.getX(), e.getY());
                     repaint();
-                }
-                else if (tool == Tool.SHAPE && shapeStart != null) {
+                } else if (tool == Tool.SHAPE && shapeStart != null) {
                     // The preview grows and shrinks with the mouse
                     shapeEnd = new Point2D.Double(e.getX(), e.getY());
                     repaint();
-                }
-                else if (tool == Tool.SELECT && draggedShape != null) {
+                } else if (tool == Tool.SELECT && draggedShape != null) {
                     dragX = e.getX() - dragOffsetX;
                     dragY = e.getY() - dragOffsetY;
                     repaint();
-                }
-                else if (tool == Tool.SELECT && draggedStroke != null) {
+                } else if (tool == Tool.SELECT && draggedStroke != null) {
                     strokeDx = e.getX() - strokePressX;
                     strokeDy = e.getY() - strokePressY;
                     repaint();
@@ -234,17 +233,15 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
                 if (tool == Tool.DRAW && !currentPoints.isEmpty()) {
                     addPointIfMoved(e.getX(), e.getY());
                     finishStroke();
-                }
-                else if (tool == Tool.SHAPE && shapeStart != null) {
+                } else if (tool == Tool.SHAPE && shapeStart != null) {
                     shapeEnd = new Point2D.Double(e.getX(), e.getY());
                     finishShape();
-                }
-                else if (tool == Tool.SELECT && draggedShape != null) {
+                } else if (tool == Tool.SELECT && draggedShape != null) {
                     finishDraggingShape();
-                }
-                else if (tool == Tool.SELECT && draggedStroke != null) {
+                } else if (tool == Tool.SELECT && draggedStroke != null) {
                     finishDraggingStroke();
                 }
+
                 if (tool == Tool.SELECT && draggedImage != null && (movingImage || resizingImage)) {
 
                     if (movingImage && editImageController != null) {
@@ -270,7 +267,8 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
         addMouseMotionListener(mouseHandler);
 
         // Esc button cancels the eyedropper
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("ESCAPE"), "cancelColourPick");
+        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("ESCAPE"),
+                "cancelColourPick");
         getActionMap().put("cancelColourPick", new AbstractAction() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
@@ -302,7 +300,7 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     }
 
     /**
-     * Changes what the mouse does (when the user picks a tool in the toolbar)
+     * Changes what the mouse does (when the user picks a tool in the toolbar).
      */
     public void setTool(Tool tool) {
         this.tool = tool;
@@ -316,16 +314,14 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     }
 
     /**
-     * Shows the cursor that matches the current tool
+     * Shows the cursor that matches the current tool.
      */
     private void updateCursor() {
         if (tool == Tool.DRAW || tool == Tool.SHAPE) {
             setCursor(Cursor.getPredefinedCursor(Cursor.CROSSHAIR_CURSOR));
-        }
-        else if (tool == Tool.SELECT) {
+        } else if (tool == Tool.SELECT) {
             setCursor(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR));
-        }
-        else {
+        } else {
             setCursor(Cursor.getDefaultCursor());
         }
     }
@@ -334,8 +330,11 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     // Eyedropper
 
     /**
-     * Lets the user click anywhere on the canvas to pick that colour (used by the eyedropper button).
-     * @param callback called once with the picked colour, or with null if the user cancelled (Esc or right-click)
+     * Lets the user click anywhere on the canvas to pick that colour
+     * (used by the eyedropper button).
+     *
+     * @param callback called once with the picked colour, or with null if the user
+    cancelled (Esc or right-click)
      */
     public void pickColourOnce(Consumer<Color> callback) {
         colourPickedCallback = callback;
@@ -431,8 +430,7 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
             centreX = shapeStart.x;
             centreY = shapeStart.y;
             size = DEFAULT_SHAPE_SIZE;
-        }
-        else {
+        } else {
             centreX = box[0] + box[2] / 2;
             centreY = box[1] + box[2] / 2;
             size = box[2];
@@ -522,13 +520,14 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
         draggedStroke = null;
         final boolean moved = strokeDx != 0 || strokeDy != 0;
         if (moved && moveStrokeController != null) {
-            moveStrokeController.execute(stroke.getLayerId(), stroke.getStrokeId(), strokeDx, strokeDy);
+            moveStrokeController.execute(stroke.getLayerId(),
+                    stroke.getStrokeId(), strokeDx, strokeDy);
         }
         repaint();
     }
 
     /**
-     * The stroke's points shifted by the current drag
+     * The stroke's points shifted by the current drag.
      */
     private List<Point2D.Double> shiftedPoints(List<Point2D.Double> points, double dx, double dy) {
         final List<Point2D.Double> shifted = new ArrayList<>();
@@ -553,25 +552,26 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
             if (!layer.isVisible()) {
                 continue;
             }
-            g2.setComposite(java.awt.AlphaComposite.getInstance(
-                    java.awt.AlphaComposite.SRC_OVER, (float) layer.getTransparency()));
             if (layer instanceof CanvasState.DrawnDrawing) {
                 // Strokes that have been saved by the use case
                 CanvasState.DrawnDrawing drawing = (CanvasState.DrawnDrawing) layer;
                 for (CanvasState.DrawnStroke stroke : drawing.getStrokes()) {
                     final List<Point2D.Double> points = stroke == draggedStroke
-                            ? shiftedPoints(stroke.getPoints(), strokeDx, strokeDy) : stroke.getPoints();
+                            ? shiftedPoints(stroke.getPoints(), strokeDx, strokeDy)
+                            : stroke.getPoints();
                     paintStroke(g2, stroke.getColour(), stroke.getWidth(), points);
                 }
             } else if (layer instanceof CanvasState.DrawnShape) {
                 // Shapes (with the one being dragged drawn at the mouse position)
                 CanvasState.DrawnShape shape = (CanvasState.DrawnShape) layer;
                 final boolean dragging = shape == draggedShape;
-                paintShape(g2, shape, dragging ? dragX : shape.getX(), dragging ? dragY : shape.getY());
+                paintShape(g2, shape, dragging ? dragX : shape.getX(), dragging ? dragY
+                        : shape.getY());
             } else if (layer instanceof CanvasState.DrawnImage) {
                 CanvasState.DrawnImage image = (CanvasState.DrawnImage) layer;
                 if (image == draggedImage) {
-                    g2.drawImage(image.getImage(), previewX, previewY, previewWidth, previewHeight, this);
+                    g2.drawImage(image.getImage(), previewX, previewY, previewWidth,
+                            previewHeight, this);
 
                 } else {
                     g2.drawImage(image.getImage(), image.getX(), image.getY(), this);
@@ -599,8 +599,7 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
             for (Point2D.Double p : shiftedPoints(draggedStroke.getPoints(), strokeDx, strokeDy)) {
                 if (path.getCurrentPoint() == null) {
                     path.moveTo(p.x, p.y);
-                }
-                else {
+                } else {
                     path.lineTo(p.x, p.y);
                 }
             }
@@ -620,7 +619,8 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
             final double[] box = shapeBox();
             if (box[2] >= MIN_DRAG_SIZE) {
                 final DrawShapeState shapeState = drawShapeViewModel.getState();
-                paintShapeOutline(g2, shapeState.getSelectedShapeType(), shapeState.getCurrentColour(),
+                paintShapeOutline(g2, shapeState.getSelectedShapeType(),
+                        shapeState.getCurrentColour(),
                         previewWidth(shapeState.getCurrentWidth()), box[0], box[1], box[2], true);
                 // Shows a light dashed box for the area that is being dragged out
                 final Graphics2D guide = (Graphics2D) g2.create();
@@ -634,7 +634,8 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
 
         // The stroke being drawn, so the user sees it while dragging
         if (!currentPoints.isEmpty()) {
-            paintStroke(g2, freeDrawState.getCurrentColour(), freeDrawState.getCurrentWidth(), currentPoints);
+            paintStroke(g2, freeDrawState.getCurrentColour(), freeDrawState.getCurrentWidth(),
+                    currentPoints);
         }
 
         if (colourPickedCallback != null && !sampling) {
@@ -648,7 +649,8 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     }
 
     /**
-     * While the eyedropper is on, there is a hint at the top, and a swatch of the colour under the mouse.
+     * While the eyedropper is on, there is a hint at the top, and a swatch of the
+     * colour under the mouse.
      */
     private void paintColourPickHint(Graphics2D g2) {
         final String hint = "Click a colour on the canvas  (Esc to cancel)";
@@ -679,7 +681,8 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     /**
      * Draws one stroke by connecting its points into a Path2D.
      */
-    private void paintStroke(Graphics2D g2, String colour, double width, List<Point2D.Double> points) {
+    private void paintStroke(Graphics2D g2, String colour, double width,
+                             List<Point2D.Double> points) {
         if (points.isEmpty()) {
             return;
         }
@@ -704,14 +707,15 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     }
 
     /**
-     * Draws the outline of a circle, square, star or heart
+     * Draws the outline of a circle, square, star or heart.
      */
     private void paintShape(Graphics2D g2, CanvasState.DrawnShape shape, double x, double y) {
-        paintShapeOutline(g2, shape.getShapeType(), shape.getColour(), shape.getWidth(), x, y, shape.getSize(), shape.isVisible());
+        paintShapeOutline(g2, shape.getShapeType(), shape.getColour(), shape.getWidth(),
+                x, y, shape.getSize(), shape.isVisible());
     }
 
     /**
-     * Draws the outline of the given shape type
+     * Draws the outline of the given shape type.
      */
     private void paintShapeOutline(Graphics2D g2, String shapeType, String colour, double width,
                                    double x, double y, double size, boolean visible) {
@@ -736,14 +740,13 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     }
 
     /**
-     * The width to preview with (the width chosen in the Width dropdown)
+     * The width to preview with (the width chosen in the Width dropdown).
      */
     private static double previewWidth(String width) {
         try {
             final double value = Double.parseDouble(width.trim());
             return value > 0 ? value : 1;
-        }
-        catch (NumberFormatException | NullPointerException ex) {
+        } catch (NumberFormatException | NullPointerException ex) {
             return 1;
         }
     }
@@ -758,23 +761,23 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
      *  @return the heart's outline
      */
     private static Path2D.Double createHeart(double x, double y, double size) {
-        final int HEART_POINTS = 200;
+        final  int heartPoints = 200;
         final double scale = size / 32;
         final double topGap = (size - 29 * scale) / 2;
 
         final Path2D.Double heart = new Path2D.Double();
-        for (int i = 0; i <= HEART_POINTS; i++) {
-            final double t = 2 * Math.PI * i / HEART_POINTS;
+        for (int i = 0; i <= heartPoints; i++) {
+            final double t = 2 * Math.PI * i / heartPoints;
             final double curveX = 16 * Math.pow(Math.sin(t), 3);
-            final double curveY = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+            final double curveY = 13 * Math.cos(t) - 5 * Math.cos(2 * t)
+                    - 2 * Math.cos(3 * t) - Math.cos(4 * t);
 
             final double pointX = x + (curveX + 16) * scale;
             final double pointY = y + topGap + (12 - curveY) * scale;
 
             if (i == 0) {
                 heart.moveTo(pointX, pointY);
-            }
-            else {
+            } else {
                 heart.lineTo(pointX, pointY);
             }
         }
@@ -800,8 +803,7 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
             final double py = cy + radius * Math.sin(angle);
             if (i == 0) {
                 star.moveTo(px, py);
-            }
-            else {
+            } else {
                 star.lineTo(px, py);
             }
         }
@@ -814,7 +816,8 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     public void stateChanged() {
         final FreeDrawState state = freeDrawViewModel.getState();
         if (state.getError() != null) {
-            JOptionPane.showMessageDialog(this, state.getError(), "Can't draw here", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, state.getError(),
+                    "Can't draw here", JOptionPane.WARNING_MESSAGE);
             state.setError(null);
         }
         repaint();
@@ -823,7 +826,8 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
     private void shapeStateChanged() {
         final DrawShapeState state = drawShapeViewModel.getState();
         if (state.getError() != null) {
-            JOptionPane.showMessageDialog(this, state.getError(), "Can't draw shape", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, state.getError(),
+                    "Can't draw shape", JOptionPane.WARNING_MESSAGE);
             state.setError(null);
         }
         repaint();
@@ -849,8 +853,7 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
                         && y <= image.getY() + image.getImage().getHeight()) {
                     return image;
                 }
-            }
-            else if (layer instanceof CanvasState.DrawnShape) {
+            } else if (layer instanceof CanvasState.DrawnShape) {
                 CanvasState.DrawnShape shape = (CanvasState.DrawnShape) layer;
                 if (x >= shape.getX()
                         && x <= shape.getX() + shape.getSize()
@@ -858,8 +861,7 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
                         && y <= shape.getY() + shape.getSize()) {
                     return shape;
                 }
-            }
-            else if (layer instanceof CanvasState.DrawnDrawing) {
+            } else if (layer instanceof CanvasState.DrawnDrawing) {
                 CanvasState.DrawnDrawing drawing = (CanvasState.DrawnDrawing) layer;
                 for (CanvasState.DrawnStroke stroke : drawing.getStrokes()) {
                     if (stroke.isNear(x, y)) {
@@ -872,32 +874,6 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
         return null;
     }
 
-    private CanvasState.DrawnImage getImageAt(int x, int y) {
-        List<DrawnLayer> layers = canvasViewModel.getState().getLayers();
-        List<CanvasState.DrawnImage> images = new ArrayList<>();
-
-        for (DrawnLayer layer : layers) {
-            if (layer instanceof CanvasState.DrawnImage) {
-                images.add((CanvasState.DrawnImage) layer);
-            }
-        }
-
-        for (int i = images.size() - 1; i >= 0; i--) {
-            CanvasState.DrawnImage image = images.get(i);
-
-            if (!image.isVisible()) {
-                continue;
-            }
-
-            if (x >= image.getX()
-                    && x <= image.getX() + image.getImage().getWidth()
-                    && y >= image.getY()
-                    && y <= image.getY() + image.getImage().getHeight()) {
-                return image;
-            }
-        }
-        return null;
-    }
 
     private boolean isOnResizeHandle(CanvasState.DrawnImage image, int x, int y) {
 

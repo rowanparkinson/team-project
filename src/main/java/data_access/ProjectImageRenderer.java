@@ -1,7 +1,6 @@
 package data_access;
 
 import entity.*;
-
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -137,7 +136,8 @@ public class ProjectImageRenderer {
         for (int i = 0; i <= heartPoints; i++) {
             double t = 2 * Math.PI * i / heartPoints;
             double curveX = 16 * Math.pow(Math.sin(t), 3);
-            double curveY = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+            double curveY = 13 * Math.cos(t) - 5 * Math.cos(2 * t)
+                    - 2 * Math.cos(3 * t) - Math.cos(4 * t);
             double px = x + (curveX + 16) * scale;
             double py = y + topGap + (12 - curveY) * scale;
             if (i == 0) {

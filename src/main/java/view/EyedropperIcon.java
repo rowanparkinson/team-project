@@ -1,9 +1,10 @@
 package view;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.RoundRectangle2D;
+import javax.swing.*;
+
 
 /**
  * An eyedropper drawn with shapes, for the eyedropper icon.

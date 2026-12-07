@@ -6,6 +6,9 @@ import use_case.edit_image.EditImageOutputBoundary;
 import use_case.edit_image.MoveImageOutputData;
 import use_case.edit_image.ScaleImageOutputData;
 
+/**
+ * Updates the canvas view model with the results of image editing operations.
+ */
 public class EditImagePresenter implements EditImageOutputBoundary {
 
     private final CanvasViewModel viewModel;

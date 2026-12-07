@@ -1,8 +1,7 @@
 package use_case.undo_redo;
 
-import java.util.Objects;
-
 import entity.Layer;
+import java.util.Objects;
 
 /**
  * Moves a layer and restores its previous position on undo.

@@ -7,12 +7,14 @@ public interface MoveStrokeOutputBoundary {
 
     /**
      * Prepares the success view for the Move Stroke Use Case.
+     *
      * @param outputData the output data
      */
     void prepareSuccessView(MoveStrokeOutputData outputData);
 
     /**
      * Prepares the failure view for the Move Stroke Use Case.
+     *
      * @param errorMessage the explanation of the failure
      */
     void prepareFailView(String errorMessage);

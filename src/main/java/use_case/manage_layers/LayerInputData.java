@@ -1,5 +1,8 @@
 package use_case.manage_layers;
 
+/**
+ * Input data for layer management operations.
+ */
 public class LayerInputData {
     private final String projectId;
     private final int layerIndex;
@@ -9,6 +12,11 @@ public class LayerInputData {
         this.layerIndex = layerIndex;
     }
 
-    public String getProjectId() { return projectId; }
-    public int getLayerIndex() { return layerIndex; }
+    public String getProjectId() {
+        return projectId;
+    }
+
+    public int getLayerIndex() {
+        return layerIndex;
+    }
 }

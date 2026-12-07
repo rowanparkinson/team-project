@@ -1,7 +1,6 @@
 package use_case.logout;
 
 import java.util.Objects;
-
 import use_case.authentication.UserSession;
 
 /**

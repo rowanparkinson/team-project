@@ -1,8 +1,7 @@
 package use_case.login;
 
-import java.util.Objects;
-
 import entity.User;
+import java.util.Objects;
 import use_case.authentication.PasswordVerifier;
 import use_case.authentication.UserSession;
 

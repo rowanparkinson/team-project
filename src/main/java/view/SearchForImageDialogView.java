@@ -7,9 +7,6 @@ import interface_adapter.search_for_image.SearchForImageController;
 import interface_adapter.search_for_image.SearchForImageState;
 import interface_adapter.search_for_image.SearchForImageViewModel;
 import interface_adapter.search_for_image.SearchForImageViewModelListener;
-import use_case.search_for_image.SearchImageResult;
-
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,8 +16,15 @@ import java.awt.image.BufferedImage;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.*;
+import use_case.search_for_image.SearchImageResult;
 
-public class SearchForImageDialogView extends JDialog implements ActionListener, SearchForImageViewModelListener,
+/**
+ * Dialog for searching online images, displaying search results,
+ * and importing a selected image into the current project.
+ */
+public class SearchForImageDialogView extends JDialog implements ActionListener,
+        SearchForImageViewModelListener,
         CanvasViewModelListener {
     private final SearchForImageViewModel viewModel;
     private final CanvasViewModel canvasViewModel;
@@ -94,8 +98,6 @@ public class SearchForImageDialogView extends JDialog implements ActionListener,
 
             SearchImageResult result = results.get(i);
 
-            JPanel imagePanel = new JPanel(new BorderLayout(5, 5));
-
             // Image selection button
             JToggleButton imageButton = new JToggleButton();
 
@@ -129,15 +131,8 @@ public class SearchForImageDialogView extends JDialog implements ActionListener,
             imageButtonGroup.add(imageButton);
             imageButtons.add(imageButton);
 
-            // Photographer name
-            JLabel photographer = new JLabel(
-                    result.getPhotographerName()
-            );
-
             // Photographer profile link
-            JLabel profileLink = new JLabel(
-                    "<html><a href=''>" + "View profile" + "</a></html>"
-            );
+            JLabel profileLink = new JLabel("<html><a href=''>" + "View profile" + "</a></html>");
 
             profileLink.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
@@ -158,9 +153,11 @@ public class SearchForImageDialogView extends JDialog implements ActionListener,
             });
             profileLink.setForeground(Color.BLUE);
 
+            JPanel imagePanel = new JPanel(new BorderLayout(5, 5));
             imagePanel.add(imageButton, BorderLayout.CENTER);
 
             JPanel detailsPanel = new JPanel(new GridLayout(2, 1));
+            JLabel photographer = new JLabel(result.getPhotographerName());
             detailsPanel.add(photographer);
             detailsPanel.add(profileLink);
 
@@ -190,7 +187,7 @@ public class SearchForImageDialogView extends JDialog implements ActionListener,
 
         importButton.setEnabled(state.getSelectedResult() != null);
 
-        if (state.getErrorMessage() != null && !state.getErrorMessage().isEmpty() ) {
+        if (state.getErrorMessage() != null && !state.getErrorMessage().isEmpty()) {
             JOptionPane.showMessageDialog(this, state.getErrorMessage());
         }
     }
@@ -209,7 +206,8 @@ public class SearchForImageDialogView extends JDialog implements ActionListener,
             SearchImageResult selectedResult = viewModel.getState().getSelectedResult();
             if (selectedResult != null) {
                 try {
-                    importController.execute(selectedResult.getPhotoId(), canvasViewModel.getState().getProjectId());
+                    importController.execute(selectedResult.getPhotoId(),
+                            canvasViewModel.getState().getProjectId());
                     dispose();
                 } catch (RuntimeException ex) {
                     JOptionPane.showMessageDialog(this, "Unable to import image.");

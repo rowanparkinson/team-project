@@ -1,15 +1,14 @@
 package interface_adapter.import_image;
 
-import entity.*;
 import interface_adapter.canvas.CanvasState;
 import interface_adapter.canvas.CanvasViewModel;
-import interface_adapter.canvas.DrawnLayer;
+import java.util.List;
 import use_case.import_image.ImportImageOutputBoundary;
 import use_case.import_image.ImportImageOutputData;
 
-import java.util.ArrayList;
-import java.util.List;
-
+/**
+ * Presenter for image import operations that updates the canvas view model.
+ */
 public class ImportImagePresenter implements ImportImageOutputBoundary {
 
     private final CanvasViewModel canvasViewModel;
@@ -17,7 +16,6 @@ public class ImportImagePresenter implements ImportImageOutputBoundary {
     public ImportImagePresenter(CanvasViewModel canvasViewModel) {
         this.canvasViewModel = canvasViewModel;
     }
-
 
     @Override
     public void prepareSuccessView(ImportImageOutputData outputData) {

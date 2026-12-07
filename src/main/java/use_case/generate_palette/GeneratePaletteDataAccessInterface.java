@@ -9,6 +9,7 @@ public interface GeneratePaletteDataAccessInterface {
 
     /**
      * Gets colours that form a scheme around the base colour.
+     *
      * @param baseColour the base colour as a hex code, e.g. "#3366CC"
      * @param schemeType the scheme mode, e.g. "analogic"
      * @param count how many colours to return

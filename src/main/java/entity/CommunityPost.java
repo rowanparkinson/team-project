@@ -3,7 +3,8 @@ package entity;
 import java.util.List;
 
 /**
- * An entity representing a post. COmmunityPost have field that represents the data involving interactions of community.
+ * An entity representing a post. COmmunityPost have field that represents the data involving
+ * interactions of community.
  */
 public class CommunityPost {
     private final String projectId;
@@ -17,6 +18,7 @@ public class CommunityPost {
 
     /**
      * Creates a new project with the given variables.
+     *
      * @param projectId id of the project posted
      * @param title title of the project posted
      * @param description description of the project posted
@@ -27,7 +29,8 @@ public class CommunityPost {
      * @param authorDisplayName name of the User who posted the project
      */
     public CommunityPost(String projectId, String title, String description, String projectFilePath,
-                         List<String> likes, List<String> comments, String authorUserId, String authorDisplayName) {
+                         List<String> likes, List<String> comments, String authorUserId,
+                         String authorDisplayName) {
         this.projectId = projectId;
         this.title = title;
         this.description = description;

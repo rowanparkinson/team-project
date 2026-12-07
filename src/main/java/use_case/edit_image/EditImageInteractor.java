@@ -1,16 +1,17 @@
 package use_case.edit_image;
 
-import entity.Drawing;
 import entity.Image;
 import entity.Layer;
 import entity.Project;
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import use_case.InMemoryProjectDataAccessInterface;
 import use_case.undo_redo.EditHistory;
 import use_case.undo_redo.MoveLayerCommand;
 
-import java.awt.*;
-import java.awt.image.BufferedImage;
-
+/**
+ * Interactor that coordinates moving and scaling images.
+ */
 public class EditImageInteractor implements EditImageInputBoundary {
 
     private final InMemoryProjectDataAccessInterface projectDataAccessObject;
@@ -36,13 +37,11 @@ public class EditImageInteractor implements EditImageInputBoundary {
 
         if (image == null) {
             editImagePresenter.prepareFailView("Could not find this image.");
-        } else if (x < 0| y < 0 |
-                x > project.getCanvas().getWidth() - image.getEditedImage().getWidth() |
-                y > project.getCanvas().getHeight() - image.getEditedImage().getHeight()) {
+        } else if (x < 0 | y < 0
+                | x > project.getCanvas().getWidth() - image.getEditedImage().getWidth()
+                | y > project.getCanvas().getHeight() - image.getEditedImage().getHeight()) {
             editImagePresenter.prepareFailView("The image cannot move outside of the canvas.");
-        }
-        else {
-
+        } else {
             MoveLayerCommand command = new MoveLayerCommand(image, x, y);
             editHistory.execute(command);
 

@@ -3,6 +3,9 @@ package use_case.create_project;
 import entity.Project;
 import use_case.authentication.UserSession;
 
+/**
+ * Create project interactor.
+ */
 public class CreateProjectInteractor implements CreateProjectInputBoundary {
     private final CreateProjectDataAccessInterface dataAccess;
     private final CreateProjectOutputBoundary presenter;
@@ -10,7 +13,7 @@ public class CreateProjectInteractor implements CreateProjectInputBoundary {
 
     public CreateProjectInteractor(CreateProjectDataAccessInterface dataAccess,
                                    CreateProjectOutputBoundary presenter,
-                                   UserSession userSession){
+                                   UserSession userSession) {
         this.dataAccess = dataAccess;
         this.presenter = presenter;
         this.userSession = userSession;

@@ -1,13 +1,13 @@
 package view;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
 /**
  * A colour picker that shows a grid of swatches and a colour square side by side,
@@ -39,6 +39,7 @@ public class ColourPickerDialog extends JDialog {
 
     /**
      * Shows the picker and waits for the user.
+
      * @param parent the window to show it over
      * @param initial the colour to start with
      * @return the chosen colour, or null if the user cancelled
@@ -145,7 +146,8 @@ public class ColourPickerDialog extends JDialog {
      * Changes the colour being edited, i.e. when a swatch is clicked.
      */
     private void setColour(Color colour) {
-        final float[] hsb = Color.RGBtoHSB(colour.getRed(), colour.getGreen(), colour.getBlue(), null);
+        final float[] hsb = Color.RGBtoHSB(colour.getRed(), colour.getGreen(),
+                colour.getBlue(), null);
         if (hsb[1] > 0) {
             hue = hsb[0];
         }

@@ -15,7 +15,8 @@ public class MoveShapePresenter implements MoveShapeOutputBoundary {
     private final DrawShapeViewModel drawShapeViewModel;
     private final CanvasViewModel canvasViewModel;
 
-    public MoveShapePresenter(DrawShapeViewModel drawShapeViewModel, CanvasViewModel canvasViewModel) {
+    public MoveShapePresenter(DrawShapeViewModel drawShapeViewModel,
+                              CanvasViewModel canvasViewModel) {
         this.drawShapeViewModel = drawShapeViewModel;
         this.canvasViewModel = canvasViewModel;
     }

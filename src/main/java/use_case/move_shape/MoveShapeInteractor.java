@@ -30,9 +30,9 @@ public class MoveShapeInteractor implements MoveShapeInputBoundary {
 
         if (shape == null) {
             moveShapePresenter.prepareFailView("That shape no longer exists.");
-        }
-        else {
-            MoveLayerCommand command = new MoveLayerCommand(shape, (int) moveShapeInputData.getNewX(),
+        } else {
+            MoveLayerCommand command = new MoveLayerCommand(shape,
+                    (int) moveShapeInputData.getNewX(),
                     (int) moveShapeInputData.getNewY());
             editHistory.execute(command);
 
@@ -44,6 +44,7 @@ public class MoveShapeInteractor implements MoveShapeInputBoundary {
 
     /**
      * Finds the shape layer with given id on the project's canvas.
+     *
      * @return the shape, or null if there is no such layer or it isn't a shape
      */
     private Shape findShape(Project project, String layerId) {

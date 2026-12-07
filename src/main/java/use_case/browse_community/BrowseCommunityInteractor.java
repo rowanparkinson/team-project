@@ -2,9 +2,8 @@ package use_case.browse_community;
 
 import entity.CommunityPost;
 import entity.User;
-import use_case.authentication.UserSession;
-
 import java.util.List;
+import use_case.authentication.UserSession;
 
 /**
  * The Browsing Community Interactor.
@@ -15,7 +14,8 @@ public class BrowseCommunityInteractor implements BrowseCommunityInputBoundary {
     private final UserSession userSession;
 
     public BrowseCommunityInteractor(BrowseCommunityDataAccessInterface browseCommunityDataAccess,
-                                     BrowseCommunityOutputBoundary browseCommunityPresenter, UserSession userSession) {
+                                     BrowseCommunityOutputBoundary browseCommunityPresenter,
+                                     UserSession userSession) {
         this.browseCommunityDataAccess = browseCommunityDataAccess;
         this.browseCommunityPresenter = browseCommunityPresenter;
         this.userSession = userSession;
@@ -33,8 +33,7 @@ public class BrowseCommunityInteractor implements BrowseCommunityInputBoundary {
         User user = userSession.getCurrentUser();
         if (inputData.getProjectId() == null || inputData.getProjectId().isBlank()) {
             browseCommunityPresenter.prepareFailView("No such project exists.");
-        }
-        else if (user == null) {
+        } else if (user == null) {
             browseCommunityPresenter.prepareFailView("Not logged in!");
         } else {
             String projectId = inputData.getProjectId();
@@ -61,14 +60,14 @@ public class BrowseCommunityInteractor implements BrowseCommunityInputBoundary {
             browseCommunityPresenter.prepareFailView("Comment cannot be empty.");
         } else if (user == null) {
             browseCommunityPresenter.prepareFailView("Not logged in!");
-        }
-        else {
+        } else {
             String projectId = inputData.getProjectId();
             List<String> comments = getComments(projectId);
             comments.add(user.getDisplayName() + ": " + inputData.getComment());
             updateComment(projectId, comments);
 
-            BrowseCommunityCommentOutputData outputData = new BrowseCommunityCommentOutputData(comments);
+            BrowseCommunityCommentOutputData outputData =
+                    new BrowseCommunityCommentOutputData(comments);
 
             browseCommunityPresenter.prepareCommentSuccessView(outputData);
         }
@@ -83,7 +82,8 @@ public class BrowseCommunityInteractor implements BrowseCommunityInputBoundary {
     }
 
     /**
-     * Updates the like column according to the given project id
+     * Updates the like column according to the given project id.
+     *
      * @param projectId project id of the project to update
      * @param likes new list of likes
      */
@@ -92,7 +92,8 @@ public class BrowseCommunityInteractor implements BrowseCommunityInputBoundary {
     }
 
     /**
-     * Updates the comment column according to the given project id
+     * Updates the comment column according to the given project id.
+     *
      * @param projectId project id of the project to update
      * @param comments new list of comments
      */

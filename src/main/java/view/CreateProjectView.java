@@ -2,17 +2,16 @@ package view;
 
 import interface_adapter.create_project.CreateProjectController;
 import interface_adapter.create_project.CreateProjectViewModel;
-
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
+/**
+ * View for creating a new project.
+ */
 public class CreateProjectView extends JPanel {
-    private final JTextField nameField =
-            new JTextField(15);
-    private final JTextField widthField =
-            new JTextField("800", 6);
-    private final JTextField heightField =
-            new JTextField("600", 6);
+    private final JTextField nameField = new JTextField(15);
+    private final JTextField widthField = new JTextField("800", 6);
+    private final JTextField heightField = new JTextField("600", 6);
 
     private final JLabel resultLabel = new JLabel(" ");
     private final JPanel preview = new JPanel();

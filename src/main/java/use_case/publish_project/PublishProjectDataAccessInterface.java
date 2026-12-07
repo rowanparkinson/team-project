@@ -9,6 +9,7 @@ public interface PublishProjectDataAccessInterface {
 
     /**
      * Convert the project into savable data and save it.
+     *
      * @param project the project to save
      * @param projectId the id of the project to save
      * @param name the name of the project to save
@@ -16,10 +17,12 @@ public interface PublishProjectDataAccessInterface {
      * @param userId the id of the user who is saving
      * @param displayName the display name of the user who is saving
      */
-    void addToCommunity(Project project, String projectId, String name, String description, String userId, String displayName);
+    void addToCommunity(Project project, String projectId, String name,
+                        String description, String userId, String displayName);
 
     /**
      * Modify the community file and update the project according to its id.
+     *
      * @param project the project to save
      * @param projectId the id of the project to save
      * @param name the name of the project to save
@@ -27,5 +30,6 @@ public interface PublishProjectDataAccessInterface {
      * @param userId the id of the user who is saving
      * @param displayName the display name of the user who is saving
      */
-    void modifyInCommunity(Project project, String projectId, String name, String description, String userId, String displayName);
+    void modifyInCommunity(Project project, String projectId, String name,
+                           String description, String userId, String displayName);
 }

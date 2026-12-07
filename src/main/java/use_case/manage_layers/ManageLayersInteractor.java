@@ -2,13 +2,16 @@ package use_case.manage_layers;
 
 import entity.Canvas;
 import entity.Layer;
+import java.util.List;
 import use_case.undo_redo.DeleteLayerCommand;
 import use_case.undo_redo.EditHistory;
 import use_case.undo_redo.ReorderLayerCommand;
 import use_case.undo_redo.ToggleVisibilityCommand;
 
-import java.util.List;
-
+/**
+ * Interactor for the manage layers use case. Handles reordering, deleting,
+ * and toggling visibility.
+ */
 public class ManageLayersInteractor implements ManageLayersInputBoundary {
     private final ManageLayersDataAccessInterface projectDataAccess;
     private final EditHistory editHistory;
@@ -31,11 +34,9 @@ public class ManageLayersInteractor implements ManageLayersInputBoundary {
 
         if (!isValidIndex(layers, from)) {
             presenter.prepareFailView("No layer selected.");
-        }
-        else if (!isValidIndex(layers, to)) {
+        } else if (!isValidIndex(layers, to)) {
             presenter.prepareFailView("Invalid layer position.");
-        }
-        else {
+        } else {
             final Layer layer = layers.get(from);
             if (from != to) {
                 editHistory.execute(new ReorderLayerCommand(canvas, layer, to));
@@ -52,8 +53,7 @@ public class ManageLayersInteractor implements ManageLayersInputBoundary {
 
         if (!isValidIndex(layers, index)) {
             presenter.prepareFailView("No layer selected.");
-        }
-        else {
+        } else {
             final Layer layer = layers.get(index);
             editHistory.execute(new ToggleVisibilityCommand(layer));
             presenter.prepareSuccessView(new ManageLayersOutputData(canvas, layer.getName()));
@@ -68,8 +68,7 @@ public class ManageLayersInteractor implements ManageLayersInputBoundary {
 
         if (!isValidIndex(layers, index)) {
             presenter.prepareFailView("No layer selected.");
-        }
-        else {
+        } else {
             editHistory.execute(new DeleteLayerCommand(canvas, layers.get(index)));
             presenter.prepareSuccessView(new ManageLayersOutputData(canvas, null));
         }

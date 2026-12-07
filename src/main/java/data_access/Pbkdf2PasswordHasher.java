@@ -5,10 +5,8 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Base64;
-
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
-
 import use_case.authentication.PasswordHasher;
 
 /**
@@ -49,8 +47,7 @@ public class Pbkdf2PasswordHasher implements PasswordHasher {
 
             salt = Base64.getDecoder().decode(parts[1]);
             expected = Base64.getDecoder().decode(parts[2]);
-        }
-        catch (IllegalArgumentException exception) {
+        } catch (IllegalArgumentException exception) {
             return false;
         }
 
@@ -72,12 +69,10 @@ public class Pbkdf2PasswordHasher implements PasswordHasher {
                     .getInstance("PBKDF2WithHmacSHA256")
                     .generateSecret(specification)
                     .getEncoded();
-        }
-        catch (GeneralSecurityException exception) {
+        } catch (GeneralSecurityException exception) {
             throw new IllegalStateException(
                     "Password processing failed.", exception);
-        }
-        finally {
+        } finally {
             specification.clearPassword();
             Arrays.fill(characters, '\0');
         }
