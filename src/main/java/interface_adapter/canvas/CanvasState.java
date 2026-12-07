@@ -35,21 +35,37 @@ public class CanvasState {
 
     private List<DrawnLayer> layers = new ArrayList<>();
 
-    public String getSaveMessage() { return saveMessage; }
+    public String getSaveMessage() {
+        return saveMessage;
+    }
 
-    public void setSaveMessage(String message) { saveMessage = message; }
+    public void setSaveMessage(String message) {
+        saveMessage = message;
+    }
 
-    public Canvas getCanvas() { return canvas; }
+    public Canvas getCanvas() {
+        return canvas;
+    }
 
-    public void setCanvas(Canvas canvas) { this.canvas = canvas; }
+    public void setCanvas(Canvas canvas) {
+        this.canvas = canvas;
+    }
 
-    public String getProjectId() { return projectId; }
+    public String getProjectId() {
+        return projectId;
+    }
 
-    public void setProjectId(String id) { this.projectId = id;}
+    public void setProjectId(String id) {
+        this.projectId = id;
+    }
 
-    public String getTitle() {return projectTitle;}
+    public String getTitle() {
+        return projectTitle;
+    }
 
-    public void setTitle(String title) {this.projectTitle = title;}
+    public void setTitle(String title) {
+        this.projectTitle = title;
+    }
 
     public String getPublishName() {
         return publishName;
@@ -83,37 +99,69 @@ public class CanvasState {
         this.displayName = displayName;
     }
 
-    public int getCanvasWidth() {return canvasWidth;}
+    public int getCanvasWidth() {
+        return canvasWidth;
+    }
 
-    public void setCanvasWidth(int width) {this.canvasWidth = width;}
+    public void setCanvasWidth(int width) {
+        this.canvasWidth = width;
+    }
 
-    public int getCanvasHeight() {return canvasHeight;}
+    public int getCanvasHeight() {
+        return canvasHeight;
+    }
 
-    public void setCanvasHeight(int height) {this.canvasHeight = height;}
+    public void setCanvasHeight(int height) {
+        this.canvasHeight = height;
+    }
 
-    public Color getCanvasColour() {return canvasColour;}
+    public Color getCanvasColour() {
+        return canvasColour;
+    }
 
-    public void setCanvasColour(Color colour) {this.canvasColour = colour;}
+    public void setCanvasColour(Color colour) {
+        this.canvasColour = colour;
+    }
 
-    public String getErrorMessage() {return errorMessage;}
+    public String getErrorMessage() {
+        return errorMessage;
+    }
 
-    public void setErrorMessage(String errorMessage) {this.errorMessage = errorMessage;}
+    public void setErrorMessage(String errorMessage) {
+        this.errorMessage = errorMessage;
+    }
 
-    public String getExportMessage() {return exportMessage;}
+    public String getExportMessage() {
+        return exportMessage;
+    }
 
-    public void setExportMessage(String exportMessage) {this.exportMessage = exportMessage;}
+    public void setExportMessage(String exportMessage) {
+        this.exportMessage = exportMessage;
+    }
 
-    public List<String> getLayerNames() {return Collections.unmodifiableList(layerNames);}
+    public List<String> getLayerNames() {
+        return Collections.unmodifiableList(layerNames);
+    }
 
-    public void setLayerNames(List<String> layerNames) {this.layerNames = new ArrayList<>(layerNames);}
+    public void setLayerNames(List<String> layerNames) {
+        this.layerNames = new ArrayList<>(layerNames);
+    }
 
-    public String getSelectedLayerName() {return selectedLayerName;}
+    public String getSelectedLayerName() {
+        return selectedLayerName;
+    }
 
-    public void setSelectedLayerName(String selectedLayerName) {this.selectedLayerName = selectedLayerName;}
+    public void setSelectedLayerName(String selectedLayerName) {
+        this.selectedLayerName = selectedLayerName;
+    }
 
-    public List<DrawnLayer> getLayers() {return Collections.unmodifiableList(layers);}
+    public List<DrawnLayer> getLayers() {
+        return Collections.unmodifiableList(layers);
+    }
 
-    public void setLayers(List<DrawnLayer> layers) {this.layers = new ArrayList<>(layers);}
+    public void setLayers(List<DrawnLayer> layers) {
+        this.layers = new ArrayList<>(layers);
+    }
 
     public boolean getCanUndo() {
         return canUndo;
@@ -159,7 +207,8 @@ public class CanvasState {
                 for (int i = 0; i < drawing.size(); i++) {
                     final DrawnStroke old = drawing.get(i);
                     if (old.getStrokeId().equals(strokeId)) {
-                        drawing.set(i, new CanvasState.DrawnStroke(layer.getLayerId(), strokeId, old.getColour(),
+                        drawing.set(i, new CanvasState.DrawnStroke(layer.getLayerId(),
+                                strokeId, old.getColour(),
                                 old.getWidth(), newPoints));
                         return;
                     }
@@ -173,7 +222,8 @@ public class CanvasState {
      */
     public void addDrawnShape(String layerId, String shapeType, String colour, double width,
                               double size, double x, double y, boolean visible) {
-        layers.add(new CanvasState.DrawnShape(layerId, shapeType, colour, width, size, x, y, visible));
+        layers.add(new CanvasState.DrawnShape(layerId, shapeType,
+                colour, width, size, x, y, visible));
     }
 
     /**
@@ -260,9 +310,13 @@ public class CanvasState {
             this.points = new ArrayList<>(points);
         }
 
-        public String getLayerId() {return layerId;}
+        public String getLayerId() {
+            return layerId;
+        }
 
-        public String getStrokeId() { return strokeId; }
+        public String getStrokeId() {
+            return strokeId;
+        }
 
         public String getColour() {
             return colour;
@@ -320,7 +374,8 @@ public class CanvasState {
             this(layerId, visible, drawing, 1.0);
         }
 
-        public DrawnDrawing(String layerId, boolean visible, List<DrawnStroke> drawing, double transparency) {
+        public DrawnDrawing(String layerId, boolean visible,
+                            List<DrawnStroke> drawing, double transparency) {
             this.layerId = layerId;
             this.visible = visible;
             this.drawing = drawing;
@@ -337,7 +392,9 @@ public class CanvasState {
             return visible;
         }
 
-        public double getTransparency() { return transparency; }
+        public double getTransparency() {
+            return transparency;
+        }
 
         public List<DrawnStroke> getStrokes() {
             return drawing;
@@ -371,15 +428,21 @@ public class CanvasState {
             this.visible = visible;
         }
 
-        public BufferedImage getImage() {return image;}
+        public BufferedImage getImage() {
+            return image;
+        }
 
         public void setScaledImage(BufferedImage scaledImage) {
             this.image = scaledImage;
         }
 
-        public int getX() {return x;}
+        public int getX() {
+            return x;
+        }
 
-        public int getY() {return y;}
+        public int getY() {
+            return y;
+        }
 
         public void setPosition(int x, int y) {
             this.x = x;
@@ -387,7 +450,9 @@ public class CanvasState {
         }
 
         @Override
-        public boolean isVisible() {return visible;}
+        public boolean isVisible() {
+            return visible;
+        }
 
         @Override
         public String getLayerId() {
@@ -433,6 +498,12 @@ public class CanvasState {
             this.visible = visible;
         }
 
+        public DrawnShape(String layerId, String shapeType, String colour, double width,
+                          double size, double x, double y, boolean visible, double transparency) {
+            this(layerId, shapeType, colour, width, size, x, y, visible);
+            this.transparency = transparency;
+        }
+
         @Override
         public String getLayerId() {
             return layerId;
@@ -441,12 +512,6 @@ public class CanvasState {
         @Override
         public boolean isVisible() {
             return visible;
-        }
-
-        public DrawnShape(String layerId, String shapeType, String colour, double width,
-                          double size, double x, double y, boolean visible, double transparency) {
-            this(layerId, shapeType, colour, width, size, x, y, visible);
-            this.transparency = transparency;
         }
 
         public String getShapeType() {
