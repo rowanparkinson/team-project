@@ -140,7 +140,6 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         canvasViewModel.addListener(this);
 
         this.canvasPanel = new DrawingPanel(canvasViewModel, freeDrawViewModel, drawShapeViewModel);
-
         freeDrawViewModel.addListener(() ->
                 updateLayerList(freeDrawViewModel.getState().getLayerNames()));
         drawShapeViewModel.addListener(() ->
@@ -156,8 +155,6 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
 
         add(topPanel, BorderLayout.NORTH);
         add(toolbarPanel, BorderLayout.WEST);
-        JScrollPane canvasScrollPane = new JScrollPane(canvasPanel);
-        add(canvasScrollPane, BorderLayout.CENTER);
         add(sidebarPanel, BorderLayout.EAST);
         add(bottomPanel, BorderLayout.SOUTH);
 
@@ -165,11 +162,15 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
     }
 
     private void createCenterPanel() {
-        final CanvasState currentState = canvasViewModel.getState();
+        CanvasState currentState = canvasViewModel.getState();
+
         canvasPanel.setBackground(currentState.getCanvasColour());
-        canvasPanel.setPreferredSize(new Dimension(
-                currentState.getCanvasWidth(),
-                currentState.getCanvasHeight()));
+        canvasPanel.updateCanvasSize();
+
+        JPanel wrapper = new JPanel(new GridBagLayout());
+        wrapper.add(canvasPanel);
+
+        add(wrapper, BorderLayout.CENTER);
     }
 
     private void createTopPanel() {
@@ -665,16 +666,13 @@ public class CanvasView extends JPanel implements ActionListener, CanvasViewMode
         }
         titleLabel.setText(canvasState.getTitle());
         canvasPanel.setBackground(canvasState.getCanvasColour());
-        canvasPanel.setPreferredSize(new Dimension(canvasState.getCanvasWidth(),
-                canvasState.getCanvasHeight()));
+        canvasPanel.updateCanvasSize();
         canvasPanel.revalidate();
         canvasPanel.repaint();
         updateLayerPanel(canvasState);
     }
 
     private void updateLayerPanel(CanvasState canvasState) {
-        System.out.println("Layer names: " + canvasState.getLayerNames());
-
         updateLayerList(canvasState.getLayerNames());
         layerList.setSelectedValue(canvasState.getSelectedLayerName(), true);
     }
