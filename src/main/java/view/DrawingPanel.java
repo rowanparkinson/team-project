@@ -541,6 +541,11 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
 
     @Override
     protected void paintComponent(Graphics g) {
+
+        System.out.println("Panel size: " + getWidth() + " x " + getHeight());
+        System.out.println("Insets: " + getInsets());
+        System.out.println("Visible rectangle: " + getVisibleRect());
+
         super.paintComponent(g);   // paints the background colour
         final Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -901,5 +906,19 @@ public class DrawingPanel extends JPanel implements FreeDrawViewModelListener {
 
         g2.setColor(Color.BLUE);
         g2.drawRect(handleX, handleY, HANDLE_SIZE, HANDLE_SIZE);
+    }
+
+    public void updateCanvasSize() {
+        CanvasState state = canvasViewModel.getState();
+
+        Dimension canvasSize = new Dimension(
+                state.getCanvasWidth(),
+                state.getCanvasHeight()
+        );
+
+        setPreferredSize(canvasSize);
+
+        revalidate();
+        repaint();
     }
 }

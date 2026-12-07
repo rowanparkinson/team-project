@@ -188,7 +188,7 @@ public class AppBuilder {
         return this;
     }
 
-    /** Adds the signup use case to the application. */
+    /** Adds the signup use case and view to the application. */
     public AppBuilder addSignupViewAndUseCase() {
         SignupOutputBoundary presenter = new SignupPresenter(
                 signupViewModel, loginViewModel, viewManagerModel
@@ -212,7 +212,8 @@ public class AppBuilder {
     /** Adds the open project view to the application. */
     public AppBuilder addOpenProjectView() {
         openProjectPresenter = new OpenProjectPresenter(
-                homeViewModel, canvasViewModel, freeDrawViewModel, viewManagerModel);
+                homeViewModel, canvasViewModel, freeDrawViewModel,
+                colourPaletteViewModel, viewManagerModel);
         OpenProjectInputBoundary interactor = new OpenProjectInteractor(
                 savedProjectsDAO, openProjectPresenter, userDAO);
         openProjectController = new OpenProjectController(interactor);
@@ -509,7 +510,7 @@ public class AppBuilder {
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
 
-        JFrame application = new JFrame("Collagen / CollageLab");
+        JFrame application = new JFrame("Ctrl Collage");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         application.setContentPane(viewManager);
         application.setPreferredSize(new Dimension(1200, 800));

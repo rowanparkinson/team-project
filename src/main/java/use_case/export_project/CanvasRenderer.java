@@ -1,10 +1,7 @@
 package use_case.export_project;
 
-import entity.Canvas;
-import entity.Drawing;
-import entity.Image;
-import entity.Layer;
-import entity.Stroke;
+import entity.*;
+
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -13,6 +10,7 @@ import java.awt.RenderingHints;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.util.List;
 
@@ -45,9 +43,16 @@ public class CanvasRenderer {
                 g.drawImage(image.getEditedImage(), image.getX(), image.getY(), null);
             } else if (layer instanceof Drawing) {
                 drawStrokes(g, (Drawing) layer);
+            } else if (layer instanceof Shape) {
+                drawShape(g, (Shape) layer);
             }
         }
         g.dispose();
+        System.out.println("Canvas dimensions: "
+                + canvas.getWidth() + " x " + canvas.getHeight());
+
+        System.out.println("Rendered dimensions: "
+                + result.getWidth() + " x " + result.getHeight());
         return result;
     }
 
@@ -75,5 +80,84 @@ public class CanvasRenderer {
                     BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.draw(path);
         }
+    }
+
+    private void drawShape(Graphics2D g, Shape shape) {
+        g.setColor(Color.decode(shape.getColour()));
+        g.setStroke(new BasicStroke(
+                (float) shape.getWidth(),
+                BasicStroke.CAP_ROUND,
+                BasicStroke.JOIN_ROUND
+        ));
+
+        double x = shape.getX();
+        double y = shape.getY();
+        double size = shape.getSize();
+
+        switch (shape.getType()) {
+            case CIRCLE:
+                g.draw(new Ellipse2D.Double(x, y, size, size));
+                break;
+
+            case SQUARE:
+                g.draw(new Rectangle2D.Double(x, y, size, size));
+                break;
+
+            case STAR:
+                g.draw(createStar(x, y, size));
+                break;
+
+            case HEART:
+                g.draw(createHeart(x, y, size));
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    private Path2D.Double createStar(double x, double y, double size) {
+        Path2D.Double star = new Path2D.Double();
+
+        double centreX = x + size / 2;
+        double centreY = y + size / 2;
+        double outerRadius = size / 2;
+        double innerRadius = outerRadius * 0.4;
+
+        for (int i = 0; i < 10; i++) {
+            double radius = (i % 2 == 0) ? outerRadius : innerRadius;
+            double angle = Math.PI * i / 5 - Math.PI / 2;
+
+            double pointX = centreX + radius * Math.cos(angle);
+            double pointY = centreY + radius * Math.sin(angle);
+
+            if (i == 0) {
+                star.moveTo(pointX, pointY);
+            } else {
+                star.lineTo(pointX, pointY);
+            }
+        }
+
+        star.closePath();
+        return star;
+    }
+
+    private Path2D.Double createHeart(double x, double y, double size) {
+        Path2D.Double heart = new Path2D.Double();
+
+        heart.moveTo(x + size / 2, y + size * 0.9);
+        heart.curveTo(
+                x - size * 0.2, y + size * 0.5,
+                x + size * 0.1, y - size * 0.1,
+                x + size / 2, y + size * 0.25
+        );
+        heart.curveTo(
+                x + size * 0.9, y - size * 0.1,
+                x + size * 1.2, y + size * 0.5,
+                x + size / 2, y + size * 0.9
+        );
+
+        heart.closePath();
+        return heart;
     }
 }
