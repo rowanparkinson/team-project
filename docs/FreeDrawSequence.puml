@@ -1,0 +1,87 @@
+@startuml
+skinparam dpi 150
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+hide footbox
+
+title Free Draw: Sequence Diagram
+
+actor User
+participant "DrawingPanel\n(View)" as View
+participant "FreeDrawController" as Controller
+participant "FreeDrawInteractor" as Interactor
+participant "FreeDrawDataAccessInterface\n(DAO)" as DAO
+participant "Stroke\n(Entity)" as Stroke
+participant "EditHistory" as History
+participant "CreateLayerCommand /\nAddStrokeCommand" as Command
+participant "FreeDrawPresenter" as Presenter
+participant "FreeDrawViewModel /\nCanvasViewModel" as VM
+
+User -> View : drag mouse on canvas
+activate View
+View -> View : collect points
+User -> View : release mouse
+View -> Controller : execute(layerId, colour, width, points)
+activate Controller
+Controller -> Controller : new FreeDrawInputData(...)
+Controller -> Interactor : execute(inputData)
+activate Interactor
+
+Interactor -> DAO : getCurrentProject()
+activate DAO
+DAO --> Interactor : project
+deactivate DAO
+
+alt no project open
+    Interactor -> Presenter : prepareFailView("No project is open.")
+else no points
+    Interactor -> Presenter : prepareFailView("A stroke needs at least one point.")
+else invalid colour or width
+    Interactor -> Stroke : new Stroke(colour, width)
+    Stroke --> Interactor : throws IllegalArgumentException
+    Interactor -> Presenter : prepareFailView(error message)
+    activate Presenter
+    Presenter -> VM : setError(message), notifyStateChanged()
+    VM -> View : stateChanged()
+    deactivate Presenter
+else valid input
+    Interactor -> Stroke : new Stroke(colour, width)
+    activate Stroke
+    Interactor -> Stroke : addPoint(x, y) for each point
+    deactivate Stroke
+
+    Interactor -> Interactor : findDrawing(project, layerId)
+
+    alt no matching Drawing layer
+        Interactor -> Interactor : new Drawing("Layer N")\naddStroke(stroke)
+        Interactor -> History : execute(new CreateLayerCommand(canvas, drawing))
+    else Drawing layer exists
+        Interactor -> History : execute(new AddStrokeCommand(drawing, stroke))
+    end
+    activate History
+    History -> Command : execute()
+    activate Command
+    Command --> History
+    deactivate Command
+    History -> History : push to undo stack,\nclear redo stack
+    History --> Interactor
+    deactivate History
+
+    Interactor -> Interactor : new FreeDrawOutputData(layerId, strokeId,\ncolour, width, points, layerNames)
+    Interactor -> Presenter : prepareSuccessView(outputData)
+    activate Presenter
+    Presenter -> VM : addDrawnStroke(...), setActiveLayerId(...),\nsetLayerNames(...)
+    Presenter -> VM : notifyStateChanged()
+    activate VM
+    VM -> View : stateChanged()
+    View -> View : repaint()
+    deactivate VM
+    deactivate Presenter
+end
+
+
+deactivate Interactor
+deactivate Controller
+View --> User : stroke appears on canvas\n(or error is shown)
+deactivate View
+@enduml

@@ -1,0 +1,209 @@
+@startuml
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+hide empty members
+
+' UML class diagram for the Import Image use case.
+' A user can import a local image file, or an online image from Unsplash
+' (picked in the Search for Image dialog). Either way, the image is scaled,
+' saved to the project's folder, and added to the canvas as a new layer
+' through the undo/redo EditHistory.
+'
+' PlantUML cheat-sheet:
+'   Interface <|.. Class    ' realization:  Class implements Interface
+'   Parent    <|-- Child    ' generalization: Child extends Parent
+'   A --> B                 ' association:  A has a field of type B
+'   A ..> B                 ' dependency:   A creates / uses B
+
+' ===== Interface Adapters =====
+
+class ImportImageController {
+  - importImageUseCaseInteractor : ImportImageInputBoundary
+  + execute(selectedFile : File, currentProjectId : String) : void
+  + execute(photoId : String, currentProjectId : String) : void
+}
+
+class ImportImagePresenter {
+  - canvasViewModel : CanvasViewModel
+  + prepareSuccessView(outputData : ImportImageOutputData) : void
+  + prepareFailView(errorMessage : String) : void
+}
+
+class CanvasViewModel {
+  + getState() : CanvasState
+  + notifyStateChanged() : void
+}
+
+' ===== Use Case =====
+
+interface ImportImageInputBoundary {
+  + execute(inputData : ImportImageInputData) : void
+  + execute(inputData : ImportOnlineImageInputData) : void
+}
+
+class ImportImageInputData {
+  - selectedFile : File
+  - currentProjectId : String
+  ~ getSelectedFile() : File
+  ~ getProjectId() : String
+}
+
+class ImportOnlineImageInputData {
+  - photoId : String
+  - projectId : String
+  ~ getPhotoId() : String
+  ~ getProjectId() : String
+}
+
+class ImportImageInteractor {
+  - imageDataAccessObject : ImportImageDataAccessInterface
+  - projectsDataAccessObject : LoadedProjectDataAccessInterface
+  - unsplashDataAccessObject : SearchForImageDataAccessInterface
+  - editHistory : EditHistory
+  - importImagePresenter : ImportImageOutputBoundary
+  + execute(inputData : ImportImageInputData) : void
+  + execute(inputData : ImportOnlineImageInputData) : void
+  - createImage(loadedImage : BufferedImage, projectId : String, currentProject : Project) : Image
+}
+
+interface ImportImageOutputBoundary {
+  + prepareSuccessView(outputData : ImportImageOutputData) : void
+  + prepareFailView(errorMessage : String) : void
+}
+
+class ImportImageOutputData {
+  - imageId : String
+  - image : BufferedImage
+  - layerNames : List<String>
+  + getImageId() : String
+  + getImage() : BufferedImage
+  + getLayerNames() : List<String>
+}
+
+interface ImportImageDataAccessInterface {
+  + isValidImage(file : File) : boolean
+  + readImage(file : File) : BufferedImage
+  + saveImage(image : BufferedImage, projectId : String) : Path
+  + scaleImage(original : BufferedImage, maxWidth : int, maxHeight : int) : BufferedImage
+}
+
+interface LoadedProjectDataAccessInterface {
+  + getProject(projectId : String) : Project
+  + containsProject(projectId : String) : boolean
+  + saveProject(project : Project) : void
+}
+
+interface SearchForImageDataAccessInterface {
+  + getPhotoDetails(photoId : String) : String[]
+  + trackDownload(downloadLocation : String) : void
+  + downloadImage(imageUrl : String) : BufferedImage
+}
+
+class EditHistory {
+  - undoStack : Deque<EditCommand>
+  - redoStack : Deque<EditCommand>
+  + execute(command : EditCommand) : void
+  + undo() : boolean
+  + redo() : boolean
+}
+
+interface EditCommand {
+  + execute() : void
+  + undo() : void
+}
+
+class CreateLayerCommand {
+  - canvas : Canvas
+  - layer : Layer
+  + execute() : void
+  + undo() : void
+}
+
+' ===== Data Access =====
+
+class ImageDataAccessObject {
+  - projectsDirectory : Path
+  + isValidImage(file : File) : boolean
+  + readImage(file : File) : BufferedImage
+  + saveImage(image : BufferedImage, projectId : String) : Path
+  + scaleImage(original : BufferedImage, maxWidth : int, maxHeight : int) : BufferedImage
+}
+
+class SavedProjectsDataAccess {
+  + getProject(projectId : String) : Project
+  + containsProject(projectId : String) : boolean
+  + saveProject(project : Project) : void
+}
+
+class SearchForImageDataAccessObject {
+  + getPhotoDetails(photoId : String) : String[]
+  + trackDownload(downloadLocation : String) : void
+  + downloadImage(imageUrl : String) : BufferedImage
+}
+
+' ===== Entities =====
+
+abstract class Layer {
+  - layerId : String
+  - name : String
+  - visible : boolean
+  - x : int
+  - y : int
+  + getLayerId() : String
+  + getName() : String
+}
+
+class Image {
+  - originalImage : BufferedImage
+  - editedImage : BufferedImage
+  - originalImagePath : String
+  + getEditedImage() : BufferedImage
+}
+
+class Project {
+  - id : String
+  - name : String
+  + getCanvas() : Canvas
+}
+
+class Canvas {
+  - layers : ArrayList<Layer>
+  + addLayer(layer : Layer) : void
+  + removeLayer(layer : Layer) : boolean
+  + getLayers() : ArrayList<Layer>
+}
+
+' ===== Relationships =====
+
+' realization
+ImportImageInputBoundary <|.. ImportImageInteractor
+ImportImageOutputBoundary <|.. ImportImagePresenter
+ImportImageDataAccessInterface <|.. ImageDataAccessObject
+LoadedProjectDataAccessInterface <|.. SavedProjectsDataAccess
+SearchForImageDataAccessInterface <|.. SearchForImageDataAccessObject
+EditCommand <|.. CreateLayerCommand
+
+' generalization
+Layer <|-- Image
+
+' associations (fields)
+ImportImageController --> ImportImageInputBoundary
+ImportImagePresenter --> CanvasViewModel
+ImportImageInteractor --> ImportImageOutputBoundary
+ImportImageInteractor --> ImportImageDataAccessInterface
+ImportImageInteractor --> LoadedProjectDataAccessInterface
+ImportImageInteractor --> SearchForImageDataAccessInterface
+ImportImageInteractor --> EditHistory
+Project --> Canvas
+Canvas --> "*" Layer
+
+' dependencies (creates / uses)
+ImportImageController ..> ImportImageInputData : creates
+ImportImageController ..> ImportOnlineImageInputData : creates
+ImportImageInteractor ..> ImportImageOutputData : creates
+ImportImageInteractor ..> Image : creates
+ImportImageInteractor ..> CreateLayerCommand : creates
+ImportImagePresenter ..> ImportImageOutputData : uses
+EditHistory ..> EditCommand : runs
+
+@enduml

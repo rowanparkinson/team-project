@@ -1,4 +1,4 @@
-# Collage App
+# Ctrl Collage
 ## Team Information
 ### Team Members
 - Rowan Parkinson
@@ -375,26 +375,110 @@ or the current session is ended, depending on the selected action.
 ---
 
 ## Entities
-- Project:
-- Canvas:
-- Layer:
-- Drawing:
-- Image:
-- ColourPalette:
-- User:
+- **Project:** `id`, `name`, `isPublished`, `Canvas`, `ColourPalette`.
+- **Canvas:** `width`, `height`, `backgroundColor`, ordered list of `Layer`s. Adds, removes and reorders layers.
+- **Layer** (abstract): `layerId`, `name`, `x`, `y`, `visible`, `transparency`. Extended by `Drawing`, `Shape` and `Image`.
+- **Drawing:** list of `Stroke`s.
+  - **Stroke:** `strokeId`, `colour`, `width`, list of points.
+- **Shape:** `ShapeType` (`CIRCLE`, `SQUARE`, `STAR`, `HEART`), `colour`, `width`, `size`.
+- **Image:** `originalImage`, `originalImagePath`, `editedImage`.
+- **ColourPalette:** `name`, `baseColour`, `schemeType`, list of hex `colours`.
+- **User:** `userId`, `displayName`, `email`, `passwordHash`, list of projects.
+- **CommunityPost:** `projectId`, `title`, `description`, canvas image URL, author ID and name, likes, comments.
 
 ---
 ## API Usage
-**API Name:**
-**Documentation:** [Link]
+
+### 1. The Color API
+**API Name:** The Color API
+
+**Documentation:** [https://www.thecolorapi.com/docs](https://www.thecolorapi.com/docs)
+
 **How it is used in the program:**
+- Used by the **Generate Colour Palette** use case (`ColorApiDataAccessObject`).
+- Calls the `/scheme` endpoint with a base hex colour, a scheme `mode` and `count=6`, and reads the six hex codes from the JSON response.
+- Users can choose from 8 scheme types: monochrome, monochrome-dark, monochrome-light, analogic, complement, analogic-complement, triad and quad.
+- Free to use, with no API key or account needed.
+- Requires an internet connection.
+
+### 2. Unsplash API
+**API Name:** Unsplash API
+
+**Documentation:** [https://unsplash.com/documentation](https://unsplash.com/documentation)
+
+**How it is used in the program:**
+- Used by the **Search for Image** and **Import Image** use cases (`SearchForImageDataAccessObject`).
+- `GET /search/photos` searches for photos by keyword (10 results per search).
+- `GET /photos/{id}` gets the chosen photo's image URL and download link.
+- The photo's `download_location` is called when an image is imported, as Unsplash's API guidelines require.
+- Requires an Unsplash access key, stored in the environment variable `access_key` (see [How to Run](#how-to-run)).
+- Every search result credits its photographer, with their name and a link to their Unsplash profile, as the Unsplash guidelines require.
+
+### 3. Supabase API
+**API Name:** Supabase (REST API + Storage)
+
+**Documentation:** [https://supabase.com/docs/guides/api](https://supabase.com/docs/guides/api) (REST) and [https://supabase.com/docs/guides/storage](https://supabase.com/docs/guides/storage) (Storage)
+
+**How it is used in the program:**
+- Used by the **Publish Project** and **Explore Other Projects** use cases (`CommunitySaveDataAccess`).
+- Published projects are stored as rows in the `posts` table, through `/rest/v1/posts`. Each row holds the name, description, author, likes and comments.
+- The canvas image of each published project is uploaded as a PNG to the `project-image` Storage bucket, through `/storage/v1/object/...`.
+- Requires the project URL and the anon (publishable) key, stored in the environment variables `SUPABASE_URL` and `SUPABASE_KEY`.
+
 ---
 ## Design Diagrams
 ### UML Class Diagram
-### Sequence Diagrams
+**E.g. Import Image use case**
+
+![Import Image UML class diagram](docs/ImportImageUML.png)
+
+The diagram shows how the use case follows Clean Architecture:
+- The controller only depends on the `ImportImageInputBoundary`.
+- The presenter implements the `ImportImageOutputBoundary`.
+- The `ImportImageInteractor` only depends on data access *interfaces*: `ImportImageDataAccessInterface`, `LoadedProjectDataAccessInterface` and `SearchForImageDataAccessInterface`. The data access objects in the outer layer implement them.
+- New images are added to the canvas through `CreateLayerCommand` and `EditHistory`, so importing can be undone.
+
+### Sequence Diagram
+**E.g. Free Draw use case**
+
+![Free Draw sequence diagram](docs/FreeDrawSequence.png)
+
+When the user releases the mouse, the `DrawingPanel` sends the stroke's points to the `FreeDrawController`, which packages them into `FreeDrawInputData` and calls the `FreeDrawInteractor`. The interactor:
+- gets the current project through the `FreeDrawDataAccessInterface`;
+- creates a `Stroke` entity, which rejects an invalid colour or a width of 0 or less;
+- either starts a new `Drawing` layer (`CreateLayerCommand`) or adds the stroke to the active layer (`AddStrokeCommand`). Both commands run through `EditHistory`, so the stroke can be undone.
+
+The `FreeDrawPresenter` then updates the view models, and the view repaints with the new stroke. 
+
 ---
 ## How to Run
-[Instructions for running the program.]
+1. **Requirements:** Java 11 or newer, and Maven. IntelliJ IDEA is recommended.
+2. **Clone the repository:**
+   ```bash
+   git clone https://github.com/rowanparkinson/team-project.git
+   ```
+3. **Open the project in IntelliJ** as a Maven project, and let it download the dependencies (OkHttp, org.json and JUnit 5).
+4. **Set the environment variables.** In IntelliJ, go to *Run → Edit Configurations → Main → Environment variables* and add:
+
+   | Variable | Value | Needed for |
+   |---|---|---|
+   | `access_key` | Your Unsplash access key | Searching for and importing online images |
+   | `SUPABASE_URL` | Your Supabase project URL | Publishing to and browsing the community |
+   | `SUPABASE_KEY` | Your Supabase anon (publishable) key | Publishing to and browsing the community |
+
+   Never put these keys in a `.java` file or commit them to GitHub.
+5. **Run** `src/main/java/app/Main.java`.
+6. **Sign up** for an account, then log in to create a new project or open a saved one.
+
+**Running the tests:** right-click `src/test/java` → *Run 'All Tests'*, or run:
+```bash
+mvn test
+```
+
 ---
 ## Notes
-[Any additional project information.]
+- User accounts and saved projects are stored in the `local_data/` folder. This folder is in `.gitignore`, so each person's saved work stays on their own computer.
+- Drawing, shapes, colour palettes, layers, undo/redo, saving, opening and exporting all work. Image search and the community features need the keys above.
+- The Color API, Unsplash and Supabase all need an internet connection.
+- The project uses Checkstyle; the configuration is in the `checkstyle/` folder.
+- Each use case's interactor has unit tests in `src/test/java`, using fake data access objects so the tests don't need the internet or real files.
