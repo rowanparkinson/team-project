@@ -4,6 +4,7 @@ import interface_adapter.canvas.CanvasState;
 
 import data_access.*;
 import entity.*;
+import interface_adapter.colour_palette.ColourPaletteViewModel;
 import interface_adapter.home.HomeViewModel;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.canvas.CanvasViewModel;
@@ -85,7 +86,8 @@ public class OpenProjectTest {
         CanvasViewModel canvas = new CanvasViewModel();
         FreeDrawViewModel free = new FreeDrawViewModel();
         ViewManagerModel views = new ViewManagerModel();
-        Opens opens = new Opens(new OpenProjectPresenter(home, canvas, free, views));
+        ColourPaletteViewModel palette = new ColourPaletteViewModel();
+        Opens opens = new Opens(new OpenProjectPresenter(home, canvas, free, palette, views));
         OpenProjectInteractor open = new OpenProjectInteractor(reopened, opens, session);
         open.refreshProjects();
         check(home.getState().getSavedProjects().size() == 1, "Catalog lists saved project");
@@ -182,7 +184,7 @@ public class OpenProjectTest {
             uiViews.setState(HomeViewModel.VIEW_NAME);
             uiViews.notifyViewChanged();
             check(homeView.isVisible(), "Home card initially visible without null-user crash");
-            OpenProjectPresenter uiPresenter = new OpenProjectPresenter(uiHome, uiCanvas, uiDraw, uiViews);
+            OpenProjectPresenter uiPresenter = new OpenProjectPresenter(uiHome, uiCanvas, uiDraw, palette, uiViews);
             uiPresenter.prepareProjectListView(Arrays.asList(new SavedProjectSummary(project.getId(), project.getName())));
             uiPresenter.prepareSuccessView(new OpenProjectOutputData(restored));
             check(canvasView.isVisible() && !homeView.isVisible(), "Real CardLayout switches Home to Canvas");
@@ -215,7 +217,8 @@ public class OpenProjectTest {
                 "Shape position and transparency survive Save/Open");
         CanvasViewModel canvas = new CanvasViewModel();
         FreeDrawViewModel free = new FreeDrawViewModel();
-        OpenProjectPresenter presenter = new OpenProjectPresenter(new HomeViewModel(), canvas, free,
+        ColourPaletteViewModel palette = new ColourPaletteViewModel();
+        OpenProjectPresenter presenter = new OpenProjectPresenter(new HomeViewModel(), canvas, free, palette,
                 new ViewManagerModel());
         presenter.display(new OpenProjectOutputData(loaded));
         check(canvas.getState().getLayers().get(0) instanceof CanvasState.DrawnShape,

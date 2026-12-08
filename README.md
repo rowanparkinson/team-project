@@ -9,7 +9,7 @@
 - Kyra Park
 ---
 ## Project Description
-### Domain
+A digital collage app that supporting creation, customization, and project sharing. 
 
 ---
 ## User Stories
@@ -103,6 +103,8 @@ Main Success Scenario:
 4. System updates the stacking order.
 5. User toggles layer visibility.
 6. System hides or displays the corresponding layer.
+7. User deletes a layer.
+8. System removes the layer from the canvas.
 
 Alternative Flows:
 - 2a. User selects a different layer. 
@@ -125,7 +127,6 @@ Main Success Scenario:
 4. User clicks the Redo button to restore the undone action.
 5. System reapplies the most recently undone action.
 6. System updates the canvas and makes the action available for undo again.
-7. System marks the project as having unsaved changes.
 
 Alternative Flows:
 - 1a. No actions are available to undo. System disables the Undo button.
@@ -182,15 +183,23 @@ Outcome: The external image is added to the Canvas as a new layer.
 ### Use Case 8: Edit Image
 Primary Actor: User
 
-Preconditions:
+Preconditions: User has selected an imported image on their Canvas.
 
-Trigger:
+Trigger: User clicks and drags to move the image OR user clicks drags the bottom right corner to resize.
 
 Main Success Scenario:
+1. User clicks on an image and begins dragging it to a new location within the canvas.
+2. System consistently refreshes the canvas so the user sees the image moving while dragging it.
+3. User clicks on an image's bottom right corner and begins dragging to resize. 
+4. System consistently refreshes the canvas so the user sees the image scaling in real time.
+
 
 Alternative Flows:
+- 1a. User drags the image beyond the canvas boundaries. System returns an error message and returns the image to its previous location.
+- 3a. User attempts to scale the image beyond the canvas boundaries. System returns an error message and does not scale the image.
+- 3b. User attempts to scale the image to a negative width/height. System returns an error message and does not scale the image.
 
-Outcome:
+Outcome: The canvas reflects the updated image within its original layer.
 
 ### Use Case 9: Create Project
 Primary Actor: User
@@ -283,9 +292,9 @@ Main Success Scenario:
 5. System uploads the project to the community explore tab.
 
 Alternative Flows:
-2a. User leaves title field blank. System prompts the user to complete the field. 
-4a. User cancels publication
-5a. User attempts to publish a project that is already published. System offers to Unpublish or Update the existing publication instead.
+- 2a. User leaves title field blank. System prompts the user to complete the field. 
+- 4a. User cancels publication
+- 5a. User attempts to publish a project that is already published. System offers to Unpublish or Update the existing publication instead.
 
 Outcome: The project is published to the community explore tab and available for other users to view.
 
@@ -364,10 +373,10 @@ or the current session is ended, depending on the selected action.
 
 ---
 ## Minimal Viable Product (MVP)
-| Team Member     | MVP Use Case        |
+| Team Member     | Use Cases           |
 |-----------------|---------------------|
-| Rowan Parkinson | Use Cases 6, 7      |
-| Niki Zhang      | Use Cases 1, 2      |
+| Rowan Parkinson | Use Cases 6, 7, 8   |
+| Niki Zhang      | Use Cases 1, 2, 3   |
 | Elya Fan        | Use Cases 5, 15     |
 | Gwen Gao        | Use Cases 9, 10, 11 |
 | Alex Heo        | Use Cases 13, 14    |
